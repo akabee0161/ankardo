@@ -8,12 +8,13 @@
 3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
 段階: 実装（8 本中 2 本）
 次にやること:
-- which-one-of-four の PR #1 のレビューで直した共通部分 5 件（一覧は which-one-of-four の HANDOVER.md）を、ひな形と which-one-of-two に入れる（依頼者が決めた）。リポジトリごとに PR を分ける
-- which-one-of-two の `src/common/` に、ひな形のレビューで足した 2 件（`activate.ts` の外で離したときの抑止解除・`exit-button.ts` の別のキー）も入れる（依頼者が決めた。上と同じ PR でよい）
-- 3 本目 `animal-voice-quiz`（鳴き声を使う最初のゲーム）の小さな計画を書く。1 本ごとの流れは docs/superpowers/plans/2026-11-26-chiiku-games-step3-template.md の「残りの 8 本」
+- 3 本目 `animal-voice-quiz` の小さな計画（ブランチ `docs/animal-voice-quiz-plan` の docs/superpowers/plans/2026-11-28-animal-voice-quiz.md）を、依頼者に承認してもらう（確かめる 6 点。特に詳細クレジットのリンクの置き場）
+- 承認後、ひな形の `screens.ts` に「リンク付きのクレジット行」を足す PR を出す（計画の「共通部分に足すもの」）。ankardo の「共通部分 5 件」の PR のマージ後の main から切る
+- そのあと、計画の手順 3 以降（リポジトリを作って写す・遊びを書く・クレジットのページ・最初の PR）
 
 ## 知育ゲームの覚え書き
 
+- 3 本目の計画は、ブランチ `docs/animal-voice-quiz-plan` の docs/superpowers/plans/2026-11-28-animal-voice-quiz.md（PR なし・main に未マージ）
 - 2 本目の計画は、ブランチ `docs/which-one-of-four-plan` の docs/superpowers/plans/2026-11-28-which-one-of-four.md（PR なし・main に未マージ）
 - slug は、計画・設計書の `which-one-2`・`which-one-4` を `which-one-of-two`・`which-one-of-four` に読み替える（依頼者の判断。「2」が何の数か分からないため）
 - 新しいゲームは `./scripts/copy-template.sh chiiku-game <slug> <題> <フォルダ>` → `./scripts/copy-assets.sh chiiku <フォルダ> [--no-cry]`（手順は `.claude/skills/new-game/SKILL.md` の「知育ゲームをひな形から作る」）。ひな形を直したら `./scripts/check-chiiku-template.sh` を通す
