@@ -8,8 +8,8 @@
 3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
 段階: 実装（8 本中 2 本）
 次にやること:
-- which-one-of-four の PR #1 のレビューで直した共通部分 5 件（一覧は which-one-of-four の HANDOVER.md）を、ひな形と which-one-of-two に入れるかを依頼者が決める
-- which-one-of-two の `src/common/` に、ひな形のレビューで足した 2 件（`activate.ts` の外で離したときの抑止解除・`exit-button.ts` の別のキー）を入れるかを依頼者が決める
+- which-one-of-four の PR #1 のレビューで直した共通部分 5 件（一覧は which-one-of-four の HANDOVER.md）を、ひな形と which-one-of-two に入れる（依頼者が決めた）。リポジトリごとに PR を分ける
+- which-one-of-two の `src/common/` に、ひな形のレビューで足した 2 件（`activate.ts` の外で離したときの抑止解除・`exit-button.ts` の別のキー）も入れる（依頼者が決めた。上と同じ PR でよい）
 - 3 本目 `animal-voice-quiz`（鳴き声を使う最初のゲーム）の小さな計画を書く。1 本ごとの流れは docs/superpowers/plans/2026-11-26-chiiku-games-step3-template.md の「残りの 8 本」
 
 ## 知育ゲームの覚え書き
