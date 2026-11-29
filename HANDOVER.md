@@ -8,9 +8,8 @@
 3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
 段階: 実装（8 本中 2 本）
 次にやること:
-- 3 本目 `animal-voice-quiz` の小さな計画（ブランチ `docs/animal-voice-quiz-plan` の docs/superpowers/plans/2026-11-28-animal-voice-quiz.md）を、依頼者に承認してもらう（確かめる 6 点。特に詳細クレジットのリンクの置き場）
-- 承認後、ひな形の `screens.ts` に「リンク付きのクレジット行」を足す PR を出す（計画の「共通部分に足すもの」）。ankardo の「共通部分 5 件」の PR のマージ後の main から切る
-- そのあと、計画の手順 3 以降（リポジトリを作って写す・遊びを書く・クレジットのページ・最初の PR）
+- 3 本目 `animal-voice-quiz` の計画は承認済み（詳細クレジットのリンクはタイトル画面の下）。計画はブランチ `docs/animal-voice-quiz-plan` の docs/superpowers/plans/2026-11-28-animal-voice-quiz.md
+- ひな形の「リンク付きのクレジット行」（`screens.ts`）が main に入るのを待って、計画の手順 3 以降に進む（依頼者が GitHub に空の `animal-voice-quiz` を作り、`scripts/setup-game-secrets.sh` で Cloudflare の秘密の値を入れる → ひな形と素材（`--no-cry` なし）を写す → 遊び・詳細クレジットのページ → 最初の PR）
 
 ## 知育ゲームの覚え書き
 
