@@ -5,15 +5,15 @@
 工程:
 1. 共通素材を作る（forge のコピー・21 種類の絵・声・鳴き声・copy-assets.sh）（完了）
 2. なまえタッチを作って公開する（完了）
-3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
-段階: 実装（8 本中 2 本）
+3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
+段階: 実装（8 本中 3 本）
 次にやること:
-- 3 本目 `animal-voice-quiz` の計画は承認済み（詳細クレジットのリンクはタイトル画面の下）。計画はブランチ `docs/animal-voice-quiz-plan` の docs/superpowers/plans/2026-11-28-animal-voice-quiz.md
-- ひな形の「リンク付きのクレジット行」（`screens.ts`）が main に入るのを待って、計画の手順 3 以降に進む（依頼者が GitHub に空の `animal-voice-quiz` を作り、`scripts/setup-game-secrets.sh` で Cloudflare の秘密の値を入れる → ひな形と素材（`--no-cry` なし）を写す → 遊び・詳細クレジットのページ → 最初の PR）
+- animal-voice-quiz の本番（タイトル画面 3 行目のリンク・鳴き声）とプレビューの受付（Access の後ろか）を、依頼者が確かめる。作業ページのリンクの PR（personal-work-hub）のマージを待つ
+- 4 本目 `nakama-match`（「おなじ なかまは どれ？」）の小さな計画を書く。1 本ごとの流れは docs/superpowers/plans/2026-11-26-chiiku-games-step3-template.md の「残りの 8 本」
 
 ## 知育ゲームの覚え書き
 
-- 3 本目の計画は、ブランチ `docs/animal-voice-quiz-plan` の docs/superpowers/plans/2026-11-28-animal-voice-quiz.md（PR なし・main に未マージ）
+- 3 本目の計画は、ブランチ `docs/animal-voice-quiz-plan` の docs/superpowers/plans/2026-11-28-animal-voice-quiz.md（PR なし・main に未マージ）。鳴き声を使うゲームは、詳細クレジットのページ（`public/credits.html`）とタイトル画面の 3 行のクレジット（`creditLines`）を持つ。見送った課題 2 件は ISSUES.md の 5・6
 - 2 本目の計画は、ブランチ `docs/which-one-of-four-plan` の docs/superpowers/plans/2026-11-28-which-one-of-four.md（PR なし・main に未マージ）
 - slug は、計画・設計書の `which-one-2`・`which-one-4` を `which-one-of-two`・`which-one-of-four` に読み替える（依頼者の判断。「2」が何の数か分からないため）
 - 新しいゲームは `./scripts/copy-template.sh chiiku-game <slug> <題> <フォルダ>` → `./scripts/copy-assets.sh chiiku <フォルダ> [--no-cry]`（手順は `.claude/skills/new-game/SKILL.md` の「知育ゲームをひな形から作る」）。ひな形を直したら `./scripts/check-chiiku-template.sh` を通す
