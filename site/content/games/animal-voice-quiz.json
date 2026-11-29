@@ -1,0 +1,17 @@
+{
+  "slug": "animal-voice-quiz",
+  "title": "なきごえあて",
+  "description": "動物の鳴き声を聞いて、3 つの絵から鳴いた動物を選びます。",
+  "playUrl": "/play/animal-voice-quiz/",
+  "genre": "education",
+  "devices": ["pc", "mobile-landscape"],
+  "controls": [
+    "鳴き声を聞いて、絵をタッチして選びます",
+    "もう一度聞きたいときは、スピーカーのボタンをタッチします",
+    "左上のボタンを長押しすると、はじめの画面にもどります"
+  ],
+  "images": ["/screenshots/animal-voice-quiz/01.png"],
+  "ageRange": "3歳〜",
+  "players": "ひとり用",
+  "difficulty": "ふつう"
+}
