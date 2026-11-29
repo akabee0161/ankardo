@@ -13,6 +13,8 @@ describe('createExitButton', () => {
     vi.useFakeTimers();
     onExit = vi.fn();
     button = createExitButton(onExit);
+    // 実際の画面と同じく、ボタンは document の中に置く（画面に無いボタンでは終えない）
+    document.body.replaceChildren(button);
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -78,6 +80,38 @@ describe('createExitButton', () => {
     button.dispatchEvent(new Event('blur'));
     key('keydown', 'a');
     vi.advanceTimersByTime(EXIT_HOLD_MS * 3);
+    expect(onExit).not.toHaveBeenCalled();
+  });
+
+  it('does not exit when the screen changes during a hold and the finger lifts outside the button', () => {
+    document.body.replaceChildren(button);
+    fire(button, 'pointerdown');
+    vi.advanceTimersByTime(500);
+    // 画面が替わり、ボタンが外れた。指を離した pointerup は、外れたボタンには届かない
+    button.remove();
+    fire(document.body, 'pointerup');
+    // 「つづける」で、同じボタンが画面に戻る
+    document.body.replaceChildren(button);
+    vi.advanceTimersByTime(EXIT_HOLD_MS * 2);
+    expect(onExit).not.toHaveBeenCalled();
+  });
+
+  it('does not exit while the button is off the screen, even if the hold timer runs out', () => {
+    document.body.replaceChildren(button);
+    fire(button, 'pointerdown');
+    button.remove();
+    vi.advanceTimersByTime(EXIT_HOLD_MS * 2);
+    expect(onExit).not.toHaveBeenCalled();
+  });
+
+  it('does not exit when Enter is held, the screen changes, and the key is released elsewhere', () => {
+    document.body.replaceChildren(button);
+    button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    vi.advanceTimersByTime(500);
+    button.remove();
+    document.body.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', bubbles: true }));
+    document.body.replaceChildren(button);
+    vi.advanceTimersByTime(EXIT_HOLD_MS * 2);
     expect(onExit).not.toHaveBeenCalled();
   });
 
