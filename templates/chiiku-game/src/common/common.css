@@ -92,6 +92,12 @@ body {
   margin: 0;
 }
 
+/* 詳細クレジットへのリンク。小さな字のまま、色は本文に合わせて下線を付ける */
+.credits a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .start-button:active {
     transform: none;
