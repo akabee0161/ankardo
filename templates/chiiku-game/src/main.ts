@@ -6,7 +6,8 @@ import { startGame } from './game/game';
 import './style.css';
 
 // 画面の下に出すクレジット。ankardo の shared-assets/chiiku/CREDITS.md に従う。
-// 鳴き声を入れたゲーム（copy-assets.sh に --no-cry を付けない）は、public/chiiku/CREDITS.md の 3 行にする
+// 鳴き声を入れたゲーム（copy-assets.sh に --no-cry を付けない）は、public/chiiku/CREDITS.md の 3 行にする。
+// 3 行目は詳細クレジットのページへのリンクで、{ text, href } の形で書く（showTitle が新しいタブで開くリンクにする）
 const CREDITS = ['VOICEVOX:ずんだもん'];
 
 const root = document.getElementById('app');
