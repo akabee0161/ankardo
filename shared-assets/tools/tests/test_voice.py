@@ -620,3 +620,13 @@ def test_cli_with_custom_items_and_explicit_phrases_makes_the_phrases(engine, it
     args = ["--speaker", "1", "--items", str(items_path), "--phrases", str(phrases_path), "--out", str(out)]
     assert voice.cli(args) == 0
     assert "ask-dog.wav" in wavs(out) and "again.wav" in wavs(out)
+
+
+def test_real_phrases_make_the_nakama_phrase_with_the_ask_ending():
+    # なかまさがしの決まり文句。語尾（どれ？）の高さと上がりは、ほかの「〇〇は どれ？」と同じにする
+    data = json.loads(voice.DEFAULT_PHRASES.read_text(encoding="utf-8"))
+    items = json.loads(voice.DEFAULT_ITEMS.read_text(encoding="utf-8"))["items"]
+    entries, _ = voice.load_phrases(voice.DEFAULT_PHRASES, [(i["id"], i["reading"]) for i in items])
+    by_name = {name: (text, contour) for name, text, _, contour in entries}
+    assert by_name["nakama"][0] == "おなじ なかまは どれ？"
+    assert by_name["nakama"][1] == data["contour"]["ask"]
