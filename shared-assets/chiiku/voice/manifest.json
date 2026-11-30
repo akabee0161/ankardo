@@ -700,6 +700,22 @@
     "again": {
       "text": "もういっかい やる？",
       "sha256": "a39531411fb96e06664cfedafd7f782b830c30934a6e6a4a1daac58429c1fd57"
+    },
+    "nakama": {
+      "text": "おなじ なかまは どれ？",
+      "sha256": "1d16e9ffc5a612024707c43ae5c48ca3b676ac40e14f4d2a87deac11843d4fc3",
+      "contour": {
+        "phrase": -1,
+        "offsets": [
+          0.2312,
+          0.0
+        ],
+        "rise": {
+          "offset": 0.1156,
+          "seconds": 0.15
+        },
+        "name_phrase": 0
+      }
     }
   }
 }

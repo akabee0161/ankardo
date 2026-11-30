@@ -4,7 +4,8 @@
     "ok": "そう、{reading}！"
   },
   "single": {
-    "again": "もういっかい やる？"
+    "again": "もういっかい やる？",
+    "nakama": "おなじ なかまは どれ？"
   },
   "text": {
     "ask-elephant": "ゾウは どれ？"
@@ -12,7 +13,8 @@
   "kana": {},
   "contour": {
     "ask": { "phrase": -1, "offsets": [0.2312, 0.0], "rise": { "offset": 0.1156, "seconds": 0.15 }, "name_phrase": 0 },
-    "ok": { "phrase": 0, "offsets": [0.12, -0.12], "name_phrase": -1 }
+    "ok": { "phrase": 0, "offsets": [0.12, -0.12], "name_phrase": -1 },
+    "nakama": { "phrase": -1, "offsets": [0.2312, 0.0], "rise": { "offset": 0.1156, "seconds": 0.15 }, "name_phrase": 0 }
   },
   "name_contour": {
     "cow": { "base": 5.805, "offsets": [-0.1734, 0.0] }
