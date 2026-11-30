@@ -9,9 +9,11 @@
 段階: 実装（8 本中 3 本）
 次にやること:
 - animal-voice-quiz の本番（タイトル画面 3 行目のリンク・鳴き声）とプレビューの受付（Access の後ろか）を、依頼者が確かめる。作業ページのリンクの PR（personal-work-hub）のマージを待つ
-- 4 本目 `nakama-match`（「おなじ なかまは どれ？」）の小さな計画を書く。1 本ごとの流れは docs/superpowers/plans/2026-11-26-chiiku-games-step3-template.md の「残りの 8 本」
+- 4 本目 `nakama-match` の小さな計画は書いた（ブランチ `docs/nakama-match-plan`）。依頼者の承認を待つ。承認後、Task 1（決まり文句「おなじ なかまは どれ？」の声と試聴）から実装する
 
 ## 知育ゲームの覚え書き
+
+- 4 本目の計画は、ブランチ `docs/nakama-match-plan` の docs/superpowers/plans/2026-11-30-nakama-match.md（PR なし・main に未マージ）。鳴き声を使わず（`--no-cry`）、共通部分・ひな形は直さない。野菜とその他の食べ物は、4 枚に一緒に出さない
 
 - 3 本目の計画は、ブランチ `docs/animal-voice-quiz-plan` の docs/superpowers/plans/2026-11-28-animal-voice-quiz.md（PR なし・main に未マージ）。鳴き声を使うゲームは、詳細クレジットのページ（`public/credits.html`）とタイトル画面の 3 行のクレジット（`creditLines`）を持つ。見送った課題 2 件は ISSUES.md の 5・6
 - 2 本目の計画は、ブランチ `docs/which-one-of-four-plan` の docs/superpowers/plans/2026-11-28-which-one-of-four.md（PR なし・main に未マージ）
