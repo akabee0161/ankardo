@@ -8,10 +8,12 @@
 3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
 段階: 実装（8 本中 4 本）
 次にやること:
-- 5 本目 `moji-to-e`（ひらがなを画面に出す最初のゲーム。「これは なに？」）の小さな計画を書く。1 本ごとの流れは docs/superpowers/plans/2026-11-26-chiiku-games-step3-template.md の「残りの 8 本」
+- 5 本目 `moji-to-e` の小さな計画は書いた（ブランチ `docs/moji-to-e-plan`）。依頼者の承認を待つ。承認後、Task 1（決まり文句「これは なに？」「この もじは どれ？」の声と試聴）から実装する
 - ひな形を次に直すときに、ISSUES.md の 5〜8 をまとめて入れる
 
 ## 知育ゲームの覚え書き
+
+- 5 本目の計画は、ブランチ `docs/moji-to-e-plan` の docs/superpowers/plans/2026-12-01-moji-to-e.md（PR なし・main に未マージ）。字を出す最初のゲームなので、画面の字は `items.json` の `kana`（ひらがな）を使い、`label`・`reading`（カタカナ混じり）は使わない
 
 - 4 本目の計画は、ブランチ `docs/nakama-match-plan` の docs/superpowers/plans/2026-11-30-nakama-match.md（PR なし・main に未マージ）。鳴き声を使わず（`--no-cry`）、共通部分・ひな形は直さない。野菜とその他の食べ物は、4 枚に一緒に出さない
 
