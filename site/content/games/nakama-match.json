@@ -1,0 +1,17 @@
+{
+  "slug": "nakama-match",
+  "title": "なかまさがし",
+  "description": "お手本の絵と同じなかまを、4 つの絵から選びます。",
+  "playUrl": "/play/nakama-match/",
+  "genre": "education",
+  "devices": ["pc", "mobile-landscape"],
+  "controls": [
+    "お手本の絵を見て、同じなかまの絵をタッチして選びます",
+    "もう一度聞きたいときは、スピーカーのボタンをタッチします",
+    "左上のボタンを長押しすると、はじめの画面にもどります"
+  ],
+  "images": ["/screenshots/nakama-match/01.png"],
+  "ageRange": "3歳〜",
+  "players": "ひとり用",
+  "difficulty": "ふつう"
+}
