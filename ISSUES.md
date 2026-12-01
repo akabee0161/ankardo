@@ -51,3 +51,26 @@
 - 起きること: `engine-strict=true` の環境で、Node 22.12.0 〜 22.22.1 では `npm install` が拒否される。既定の設定では警告だけで、CI は最新の 22 系を使うので困らない
 - 見送る理由: `.npmrc` に `engine-strict` を置いていないため、実害がない。直しは小さいので、次にひな形を直すときについでに入れる
 - 直すなら: `engines.node` を `^22.22.2 || ^24.15.0 || >=26.0.0` にし、npm 10 で `package-lock.json` を作り直す（CLAUDE.md の手順）。ひな形に入れてから、各ゲームへ写す
+
+## nakama-match の PR #1 のレビュー指摘のうち、見送ったもの（2026-12-01）
+
+### 7. 押し始めた⏏の長押しが、画面が替わって同じボタンが戻ると、再開直後に終わらせる
+
+- 場所: `src/common/exit-button.ts` の `exitIfShown`（`button.isConnected` だけを見る）。ポインターは `long-press.ts`、キーボードは `exit-button.ts` の `keyTimer`
+- 起きること: 最後の問題の待ちの間に指 A で⏏を押したまま、区切りの画面に替わり、指 B で「つづける」を押すと、同じ⏏が元の画面に戻る。指 A の 1.5 秒が満了すると、ボタンは接続済みなので `onExit()` が呼ばれ、再開直後にタイトルへ戻る。キーボードの長押しも同じ
+- 見送る理由: 2 本の指で、しかも 1.5 秒以内に区切りの画面を越えて「つづける」を押す場合だけ。結果は、遊びの 1 回分がやり直しになる程度
+- 直すなら: 区切りの画面へ替える時点で、保留中の長押し（ポインター・キーボード）を取り消す。または押下ごとに世代の番号を付け、満了時に世代が変わっていれば終えない。ひな形に入れてから、各ゲームへ写す
+
+### 8. 本番デプロイ（`deploy.yml`）に並行実行の制限（`concurrency`）が無い
+
+- 場所: ひな形と各ゲームの `.github/workflows/deploy.yml`
+- 起きること: `main` へ短い間に 2 回 push すると、2 つのデプロイが並行して走り、古い方の build が後に終わると、新しい版を古い版が上書きする
+- 見送る理由: ゲームの `main` へのマージは依頼者が 1 回ずつ行い、続けて 2 回マージする場面がない
+- 直すなら: `deploy.yml` に `concurrency: { group: production, cancel-in-progress: false }` を足す。ひな形に入れてから、各ゲームへ写す。`preview.yml`（`.claude/skills/new-game/preview.yml`）には既にある
+
+### 9. `which-one-of-four` の `style.css` の古いブラウザ向けの見積り（`--band-w`・`--band-h`）が、安全領域を引いていない
+
+- 場所: `which-one-of-four/src/style.css` の `.cards`（`--band-w: calc(100vw - 24px)` など）
+- 起きること: コンテナクエリ（`cqw`）を知らない Safari 15 以前で、左右に切り欠きのある端末（`env(safe-area-inset-*)` が 12px を超える）だと、見積りが実際の幅より広くなり、端のカードが安全領域にはみ出す
+- 見送る理由: 該当するのは Safari 15 以前の切り欠き付き端末だけ。nakama-match は、この PR で直した（`--pad-x`・`--pad-y` で左右・上下の余白を引く）
+- 直すなら: nakama-match の `src/style.css` の `.cards` と同じ直しを入れる。which-one-of-two・animal-voice-quiz は、この書き方でないことを確認済み
