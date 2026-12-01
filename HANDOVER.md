@@ -5,11 +5,12 @@
 工程:
 1. 共通素材を作る（forge のコピー・21 種類の絵・声・鳴き声・copy-assets.sh）（完了）
 2. なまえタッチを作って公開する（完了）
-3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
-段階: 実装（8 本中 3 本）
+3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match は公開・プレビューまで済み。nakama-match のカタログ登録とリンク集の反映が残っている。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
+段階: 実装（8 本中 4 本）
 次にやること:
-- animal-voice-quiz の本番（タイトル画面 3 行目のリンク・鳴き声）とプレビューの受付（Access の後ろか）を、依頼者が確かめる。作業ページのリンクの PR（personal-work-hub）のマージを待つ
-- 4 本目 `nakama-match` の小さな計画は書いた（ブランチ `docs/nakama-match-plan`）。依頼者の承認を待つ。承認後、Task 1（決まり文句「おなじ なかまは どれ？」の声と試聴）から実装する
+- nakama-match の本番（https://ankardo.com/play/nakama-match/）とプレビューの受付（Access の後ろか）を、依頼者が確かめる
+- 5 本目 `moji-to-e`（ひらがなを画面に出す最初のゲーム。「これは なに？」）の小さな計画を書く。1 本ごとの流れは docs/superpowers/plans/2026-11-26-chiiku-games-step3-template.md の「残りの 8 本」
+- ひな形を次に直すときに、ISSUES.md の 5〜8 をまとめて入れる
 
 ## 知育ゲームの覚え書き
 
