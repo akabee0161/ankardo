@@ -716,6 +716,38 @@
         },
         "name_phrase": 0
       }
+    },
+    "kore": {
+      "text": "これは なに？",
+      "sha256": "a30597ca5b9094c145ccedaac291e6df0c878903a2923e62d90c4e89ceb927a0",
+      "contour": {
+        "phrase": -1,
+        "offsets": [
+          0.2312,
+          0.0
+        ],
+        "rise": {
+          "offset": 0.1156,
+          "seconds": 0.15
+        },
+        "name_phrase": 0
+      }
+    },
+    "moji": {
+      "text": "この もじは どれ？",
+      "sha256": "a9c6fc0e9de133fd88602b0445a9f9303ce9d6730ee31d62f94142e83818e8d8",
+      "contour": {
+        "phrase": -1,
+        "offsets": [
+          0.2312,
+          0.0
+        ],
+        "rise": {
+          "offset": 0.1156,
+          "seconds": 0.15
+        },
+        "name_phrase": 0
+      }
     }
   }
 }
