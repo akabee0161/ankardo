@@ -630,3 +630,15 @@ def test_real_phrases_make_the_nakama_phrase_with_the_ask_ending():
     by_name = {name: (text, contour) for name, text, _, contour in entries}
     assert by_name["nakama"][0] == "おなじ なかまは どれ？"
     assert by_name["nakama"][1] == data["contour"]["ask"]
+
+
+def test_real_phrases_make_the_word_picture_phrases_with_the_ask_ending():
+    # もじとえ（word-picture-match）の決まり文句。語尾（なに？・どれ？）の高さと上がりは、ほかの「〇〇は どれ？」と同じにする
+    data = json.loads(voice.DEFAULT_PHRASES.read_text(encoding="utf-8"))
+    items = json.loads(voice.DEFAULT_ITEMS.read_text(encoding="utf-8"))["items"]
+    entries, _ = voice.load_phrases(voice.DEFAULT_PHRASES, [(i["id"], i["reading"]) for i in items])
+    by_name = {name: (text, contour) for name, text, _, contour in entries}
+    assert by_name["kore"][0] == "これは なに？"
+    assert by_name["moji"][0] == "この もじは どれ？"
+    assert by_name["kore"][1] == data["contour"]["ask"]
+    assert by_name["moji"][1] == data["contour"]["ask"]
