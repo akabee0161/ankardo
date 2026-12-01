@@ -1,4 +1,4 @@
-# 知育ゲーム 5 本目「もじとえ」`moji-to-e` 小さな計画
+# 知育ゲーム 5 本目「もじとえ」`word-picture-match` 小さな計画
 
 > **実装する人へ:** 実装は `superpowers:executing-plans`（ネイティブ）か `superpowers:subagent-driven-development`。手順は `- [ ]` を上から順に進める。
 
@@ -22,7 +22,7 @@
 
 下は、私が決めた案。違えば、承認のときに直す。
 
-1. **題など**: 画面の題とカタログの題は `もじとえ`（設計書の名前）、slug は `moji-to-e`。`ageRange` は `4歳〜`、`difficulty` は `ふつう`、`devices` は `["pc", "mobile-landscape"]`（1〜4 本目と同じ）
+1. **題など**: 画面の題とカタログの題は `もじとえ`（設計書の名前）、slug は `word-picture-match`。`ageRange` は `4歳〜`、`difficulty` は `ふつう`、`devices` は `["pc", "mobile-landscape"]`（1〜4 本目と同じ）
 2. **問題の 2 種類**:
    - **字を選ぶ問題**: 絵を 1 つ出し、「これは なに？」と聞く。ひらがなの名前 3 つから選ぶ
    - **絵を選ぶ問題**（逆）: ひらがなの名前を 1 つ出し、3 枚の絵から、その名前の絵を選ぶ
@@ -60,8 +60,8 @@
 
 ### Task 2: リポジトリを作って写す
 
-- [ ] **Step 1:** 依頼者が GitHub に空の `moji-to-e` を作る（Claude が `gh repo create` で作ってよいかは、そのとき聞く）。`scripts/setup-game-secrets.sh` で Cloudflare の秘密の値を入れる
-- [ ] **Step 2:** Task 1 の PR がマージされた main で、`./scripts/copy-template.sh chiiku-game moji-to-e 'もじとえ' <フォルダ>` → `./scripts/copy-assets.sh chiiku <フォルダ> --no-cry`。`public/chiiku/voice/kore.wav`・`moji.wav` があることを確かめる。空リポジトリに `main` が無いときは、空コミットで作ってから作業ブランチを切る（`.claude/skills/new-game/SKILL.md`）
+- [ ] **Step 1:** 依頼者が GitHub に空の `word-picture-match` を作る（Claude が `gh repo create` で作ってよいかは、そのとき聞く）。`scripts/setup-game-secrets.sh` で Cloudflare の秘密の値を入れる
+- [ ] **Step 2:** Task 1 の PR がマージされた main で、`./scripts/copy-template.sh chiiku-game word-picture-match 'もじとえ' <フォルダ>` → `./scripts/copy-assets.sh chiiku <フォルダ> --no-cry`。`public/chiiku/voice/kore.wav`・`moji.wav` があることを確かめる。空リポジトリに `main` が無いときは、空コミットで作ってから作業ブランチを切る（`.claude/skills/new-game/SKILL.md`）
 - [ ] **Step 3:** `package-lock.json` はひな形のものをそのまま使う（依存を足さない）。`npx npm@10 ci` が通ること
 - [ ] **Step 4:** `CLAUDE.md` の「このゲームの遊びの決まり」の節を、nakama-match の `CLAUDE.md` を元に、上の 2〜6 に入れ替える。字を出す例外・`kana` を使うこと・`--no-cry`・クレジットが 1 行であることを書く
 
@@ -121,7 +121,7 @@ export function buildQuestions(file: ItemsFile, solvedBefore: number, random?: (
 ### Task 5: 公開まで
 
 - [ ] **Step 1: 最初の PR（→ `main`）。** 依頼者がマージする（保護ルールが無いので、マージで本番に出る）。本番の deploy の成功を確かめる
-- [ ] **Step 2: ankardo のカタログ登録の PR。** `site/content/games/moji-to-e.json`（上の 1）・`site/public/_redirects`・スクリーンショット `/screenshots/moji-to-e/01.png`（1280×720、300KB 以内）。`site` の `npx vitest run` が通ること
+- [ ] **Step 2: ankardo のカタログ登録の PR。** `site/content/games/word-picture-match.json`（上の 1）・`site/public/_redirects`・スクリーンショット `/screenshots/word-picture-match/01.png`（1280×720、300KB 以内）。`site` の `npx vitest run` が通ること
 - [ ] **Step 3: `develop` を作り、プレビューを確かめる。** プレビューが Access の後ろにあることは、依頼者が確かめる。personal-work-hub のリンク集に足す PR（`src/links.ts`・`test/links.test.ts`。slug の昇順）
 - [ ] **Step 4: 進捗を直す。** ankardo の `HANDOVER.md` の `## 進捗`（段階は「実装（8 本中 5 本）」）を、PR を作らず main へ直接 push する
 
