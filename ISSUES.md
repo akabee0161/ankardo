@@ -74,3 +74,28 @@
 - 起きること: コンテナクエリ（`cqw`）を知らない Safari 15 以前で、左右に切り欠きのある端末（`env(safe-area-inset-*)` が 12px を超える）だと、見積りが実際の幅より広くなり、端のカードが安全領域にはみ出す
 - 見送る理由: 該当するのは Safari 15 以前の切り欠き付き端末だけ。nakama-match は、この PR で直した（`--pad-x`・`--pad-y` で左右・上下の余白を引く）
 - 直すなら: nakama-match の `src/style.css` の `.cards` と同じ直しを入れる。which-one-of-two・animal-voice-quiz は、この書き方でないことを確認済み
+
+## word-picture-match の PR #1 のレビュー指摘のうち、見送ったもの（2026-12-03）
+
+7（長押しの取り消し）と 6（`engines.node`）は、この PR でも同じ指摘が出た。ひな形の課題なので、ひな形を直してから各ゲームへ写す。下の 3 件は新しい。
+
+### 10. 開発用の依存（Vite 5.4・vitest・esbuild・wrangler など）に、既知の脆弱性がある
+
+- 場所: ひな形と各ゲームの `package.json`・`package-lock.json`（`npm audit` で、critical 2・high 4・moderate 3。対象は `vite`・`vitest`・`@vitest/mocker`・`tinypool`・`esbuild`・`miniflare`・`wrangler`・`ws`・`vite-node`）
+- 起きること: 開発サーバー（`npm run dev`）やテストの UI（vitest UI）を起動した端末が、攻撃の対象になる。レビューは、Vite 5.4.21 の `launch-editor` の件（Windows のコマンド注入、GHSA-587h-7wmj-h5pm）を挙げた。公開しているのは `vite build` が作る静的なファイルで、これらの依存は含まれない
+- 見送る理由: 本番の配信物には入らず、開発サーバーを外へ公開して使う場面がない。直すには Vite を 6 以降へ、vitest を 4 の新しい版へ上げる必要があり、ひな形の全体（`vitest.config.ts`・テスト・ビルド）の確認がいる
+- 直すなら: ひな形で Vite・vitest・wrangler を互換のある修正版へ上げ、`npm audit` の結果を確かめ、`./scripts/check-chiiku-template.sh` を通してから各ゲームへ写す。`package-lock.json` は CI と同じ npm 10 で作る（CLAUDE.md の手順）
+
+### 11. `preview.yml` の `actions/checkout` に `persist-credentials: false` が無い
+
+- 場所: `.claude/skills/new-game/preview.yml`（各ゲームの `.github/workflows/preview.yml` に写される）。`deploy.yml` には既にある
+- 起きること: checkout が Git の設定にトークンを残し、後続の `npm ci` などから読める。トークンは `contents: read` に限られ、後続に認証付きの Git 操作もない
+- 見送る理由: 権限が読み取りだけで、実害は小さい。`preview.yml` は 6 本が写しなので、直すなら `template-version` を上げて全ゲームへ写す
+- 直すなら: `actions/checkout` に `with: { persist-credentials: false }` を足し、`template-version` を上げる。ひな形・各ゲームの `preview.yml` を揃える
+
+### 12. タイトル画面の「はじめる」が `click` だけで受け、触れた瞬間（`pointerdown`）では始まらない（未検証）
+
+- 場所: `src/common/screens.ts` の `showTitle`（`start.addEventListener('click', …)`）
+- 起きること（レビューの指摘で、検証は取れていない）: 子どもが指をすべらせて触ると `click` が起きず、始まらないことがある。ほかの触れて選ぶボタンは `attachActivate`（触れた瞬間・キー・`click` のすべてに応える）を使う決まり
+- 見送る理由: 「はじめる」は大きなボタンで、親が押す場面も多い。`unlock`（音の解禁）を触れた処理の中で呼ぶ順序を変えると、iOS Safari で音が出なくなるおそれがあり、実機の確認なしには直せない
+- 直すなら: `attachActivate(start, …)` に替え、`started` の確認と `unlock` → `onStart` の同期の順序を保つ。iOS Safari の実機で、音が鳴ることを確かめる。ひな形に入れてから各ゲームへ写す
