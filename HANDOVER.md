@@ -5,11 +5,12 @@
 工程:
 1. 共通素材を作る（forge のコピー・21 種類の絵・声・鳴き声・copy-assets.sh）（完了）
 2. なまえタッチを作って公開する（完了）
-3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
-段階: 実装（8 本中 4 本）
+3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match は公開・カタログ登録・プレビューまで済み。word-picture-match は公開・プレビューまで済み（カタログ登録とリンク集が残っている）。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
+段階: 実装（8 本中 5 本）
 次にやること:
-- 5 本目 `word-picture-match`（もじとえ） の小さな計画は書いた（ブランチ `docs/moji-to-e-plan`）。依頼者の承認を待つ。承認後、Task 1（決まり文句「これは なに？」「この もじは どれ？」の声と試聴）から実装する
-- ひな形を次に直すときに、ISSUES.md の 5〜8 をまとめて入れる
+- 5 本目 `word-picture-match`（もじとえ）の本番（https://ankardo.com/play/word-picture-match/）とプレビューの受付（Access の後ろか）を、依頼者が確かめる。カタログ登録とリンク集の反映が残っている
+- 6 本目 `peekaboo`（隠れる場所の絵を forge で新しく作る。Modal の枚数と金額を先に伝える）の小さな計画を書く。1 本ごとの流れは docs/superpowers/plans/2026-11-26-chiiku-games-step3-template.md の「残りの 8 本」
+- ひな形を次に直すときに、ISSUES.md の 5〜12 をまとめて入れる
 
 ## 知育ゲームの覚え書き
 
