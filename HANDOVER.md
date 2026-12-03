@@ -8,7 +8,7 @@
 3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
 段階: 実装（8 本中 5 本）
 次にやること:
-- 6 本目 `peekaboo`（いないいないばあ）の小さな計画は書いた（ブランチ `docs/peekaboo-plan`）。依頼者の承認を待つ。承認後、Task 1（「ばあ！」の声と試聴）・Task 2（隠れる場所の絵 3 つを forge で作る。生成は 18 枚・15 円前後、上限 30 円前後。生成の前に、もう一度伝える）から実装する
+- 6 本目 `peekaboo`（いないいないばあ）の小さな計画は書いた（ブランチ `docs/peekaboo-plan`）。依頼者が承認済み（計画の 8 点。絵の置き場は `shared-assets/chiiku/place/`）。Task 1（「ばあ！」の声と試聴）・Task 2（隠れる場所の絵 3 つを forge で作る。生成は 18 枚・15 円前後、上限 30 円前後。生成の直前に、もう一度伝えて了承をもらう）から、別のセッションで実装する
 - ひな形を次に直すときに、ISSUES.md の 5〜12 をまとめて入れる
 
 ## 知育ゲームの覚え書き
