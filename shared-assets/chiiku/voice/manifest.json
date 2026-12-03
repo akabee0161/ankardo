@@ -748,6 +748,18 @@
         },
         "name_phrase": 0
       }
+    },
+    "baa": {
+      "text": "ばー！",
+      "sha256": "568d633ab92a09a808b0dab99154294722f97202a4a9c9ea4be3aaa0214a42a8",
+      "contour": {
+        "phrase": 0,
+        "base": 5.775,
+        "offsets": [
+          0.375,
+          -0.375
+        ]
+      }
     }
   }
 }
