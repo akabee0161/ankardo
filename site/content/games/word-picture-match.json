@@ -1,0 +1,17 @@
+{
+  "slug": "word-picture-match",
+  "title": "もじとえ",
+  "description": "絵を見て、ひらがなの名前を選びます。慣れたら、ひらがなを見て絵を選びます。",
+  "playUrl": "/play/word-picture-match/",
+  "genre": "education",
+  "devices": ["pc", "mobile-landscape"],
+  "controls": [
+    "絵を見て、合うひらがなをタッチして選びます。ひらがなを見て、絵を選ぶ問題もあります",
+    "もう一度聞きたいときは、スピーカーのボタンをタッチします",
+    "左上のボタンを長押しすると、はじめの画面にもどります"
+  ],
+  "images": ["/screenshots/word-picture-match/01.png"],
+  "ageRange": "4歳〜",
+  "players": "ひとり用",
+  "difficulty": "ふつう"
+}
