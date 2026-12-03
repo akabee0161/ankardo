@@ -1,0 +1,50 @@
+{
+  "cutouts": {
+    "object": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [],
+      "matte_sha256": {
+        "object.png": "8ae6b699e45d8142ab8f20a235a5b569bf6c8af6624a17a405d790f0b63c0f74"
+      },
+      "outputs": [
+        {
+          "box": [
+            97,
+            94,
+            897,
+            894
+          ],
+          "suffix": "",
+          "width": 512
+        }
+      ],
+      "source_sha256": {
+        "object.png": "b5e4da17f9204e59f3d025512494776c5f85d0a2f648c15c819d179f2fdca29f"
+      }
+    }
+  },
+  "object.png": {
+    "character": "place-leaf",
+    "commit": "43381b9+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1024,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, human, multiple views, out of frame, shadow, animal, branch, tree, plant, many leaves, flower, ground, colored background, insect",
+    "num_inference_steps": 28,
+    "overrides": {},
+    "prompt": "large green leaf, object focus, single big green leaf, wide and broad, visible center vein, simple shape, standing upright, no humans, solo, centered, full body, simple background, white background, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261203_105946",
+    "sampler": "Euler a",
+    "seed": 599910775,
+    "style": "thick-line-flat",
+    "template": "object",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 1024
+  }
+}

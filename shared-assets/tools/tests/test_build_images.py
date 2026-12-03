@@ -68,3 +68,45 @@ def test_rejects_wrong_size_image(tmp_path):
     items = make_items(tmp_path / "items.json", ["a"])
     with pytest.raises(build_images.BuildError):
         build_images.main(tmp_path / "forge", tmp_path / "img", items)
+
+
+def make_places_forge(root: Path, ids: list[str]) -> None:
+    make_forge(root, [f"place-{i}" for i in ids])
+
+
+def test_places_write_webp_named_without_the_prefix(tmp_path):
+    make_places_forge(tmp_path / "forge", ["grass", "box", "leaf"])
+    out = tmp_path / "place"
+    written = build_images.build_places(tmp_path / "forge", out)
+    assert sorted(p.name for p in written) == ["box.webp", "grass.webp", "leaf.webp"]
+    for p in written:
+        im = Image.open(p)
+        assert im.format == "WEBP" and im.size == (512, 512)
+        assert im.convert("RGBA").getpixel((0, 0))[3] == 0
+
+
+def test_places_stop_without_writing_when_one_is_missing(tmp_path):
+    make_places_forge(tmp_path / "forge", ["grass", "box"])
+    out = tmp_path / "place"
+    with pytest.raises(build_images.BuildError) as e:
+        build_images.build_places(tmp_path / "forge", out)
+    assert "leaf" in str(e.value)
+    assert not out.exists() or not any(out.iterdir())
+
+
+def test_places_stop_without_writing_when_the_size_is_wrong(tmp_path):
+    make_places_forge(tmp_path / "forge", ["grass", "box", "leaf"])
+    Image.new("RGBA", (100, 100)).save(tmp_path / "forge" / "characters" / "place-box" / "object.png")
+    out = tmp_path / "place"
+    with pytest.raises(build_images.BuildError) as e:
+        build_images.build_places(tmp_path / "forge", out)
+    assert "box" in str(e.value)
+    assert not out.exists() or not any(out.iterdir())
+
+
+def test_cli_places_flag_builds_places_and_leaves_img_alone(tmp_path):
+    make_places_forge(tmp_path / "forge", ["grass", "box", "leaf"])
+    out = tmp_path / "place"
+    code = build_images.cli(["--places", "--forge", str(tmp_path / "forge"), "--out", str(out)])
+    assert code == 0
+    assert sorted(p.name for p in out.iterdir()) == ["box.webp", "grass.webp", "leaf.webp"]

@@ -1,0 +1,14 @@
+name: 草むら
+subject: [grass bush, wide low bush, object focus]
+appearance: [thick clump of green grass blades, wide and low, flat bottom edge, simple rounded top]
+outfit: []
+items: []
+negative: [animal, human, flower, tree, branch, ground, soil, shadow, colored background, rock]
+default_expression: normal
+expressions:
+  normal: []
+cutouts:
+  object:
+    background: matte
+    outputs:
+      - {suffix: "", box: [204, 304, 844, 944], width: 512}

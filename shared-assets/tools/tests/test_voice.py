@@ -642,3 +642,15 @@ def test_real_phrases_make_the_word_picture_phrases_with_the_ask_ending():
     assert by_name["moji"][0] == "この もじは どれ？"
     assert by_name["kore"][1] == data["contour"]["ask"]
     assert by_name["moji"][1] == data["contour"]["ask"]
+
+
+def test_real_phrases_make_the_peekaboo_phrase():
+    # いないいないばあ（peekaboo）の「ばー！」。依頼者が試聴で選んだ言い方（「ば」が高め、「ー」が低め）
+    items = json.loads(voice.DEFAULT_ITEMS.read_text(encoding="utf-8"))["items"]
+    entries, _ = voice.load_phrases(voice.DEFAULT_PHRASES, [(i["id"], i["reading"]) for i in items])
+    by_name = {name: (text, contour) for name, text, _, contour in entries}
+    assert by_name["baa"][0] == "ばー！"
+    contour = by_name["baa"][1]
+    assert contour["phrase"] == 0
+    assert contour["offsets"][0] > 0 > contour["offsets"][1]
+    assert "rise" not in contour  # 問いかけではないので、語尾は上げない
