@@ -1,0 +1,14 @@
+name: 箱
+subject: [cardboard box, object focus]
+appearance: [brown cardboard box, wide and low, closed flat top, front view, simple tape line]
+outfit: []
+items: []
+negative: [animal, human, open box, lid open, text, label, ground, shadow, colored background, many boxes]
+default_expression: normal
+expressions:
+  normal: []
+cutouts:
+  object:
+    background: matte
+    outputs:
+      - {suffix: "", box: [207, 200, 807, 800], width: 512}

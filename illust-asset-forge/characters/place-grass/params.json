@@ -1,0 +1,50 @@
+{
+  "cutouts": {
+    "object": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [],
+      "matte_sha256": {
+        "object.png": "ebe2831d319329aef381dd36c743fedb5b3b54e21c613a7ee98461bc5d7b7017"
+      },
+      "outputs": [
+        {
+          "box": [
+            204,
+            304,
+            844,
+            944
+          ],
+          "suffix": "",
+          "width": 512
+        }
+      ],
+      "source_sha256": {
+        "object.png": "c6a6ff20c1eff10b4f41afbe9447e8b523840a9fa7e66f7593b9a2a1a3817f54"
+      }
+    }
+  },
+  "object.png": {
+    "character": "place-grass",
+    "commit": "43381b9+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1024,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, human, multiple views, out of frame, shadow, animal, flower, tree, branch, ground, soil, colored background, rock",
+    "num_inference_steps": 28,
+    "overrides": {},
+    "prompt": "grass bush, wide low bush, object focus, thick clump of green grass blades, wide and low, flat bottom edge, simple rounded top, no humans, solo, centered, full body, simple background, white background, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261203_105313",
+    "sampler": "Euler a",
+    "seed": 3802338590,
+    "style": "thick-line-flat",
+    "template": "object",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 1024
+  }
+}

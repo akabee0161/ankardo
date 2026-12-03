@@ -1,0 +1,50 @@
+{
+  "cutouts": {
+    "object": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [],
+      "matte_sha256": {
+        "object.png": "f7ee903e64bbb375e4b6d75b2a9a4173c0a0bd89cf94576f3d6fad1128b059d5"
+      },
+      "outputs": [
+        {
+          "box": [
+            207,
+            200,
+            807,
+            800
+          ],
+          "suffix": "",
+          "width": 512
+        }
+      ],
+      "source_sha256": {
+        "object.png": "659aec48d51b231ce08f24c26f9e447c0bc5f145b62c13115fd2357e10bb3a01"
+      }
+    }
+  },
+  "object.png": {
+    "character": "place-box",
+    "commit": "43381b9+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1024,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, human, multiple views, out of frame, shadow, animal, open box, lid open, label, ground, colored background, many boxes",
+    "num_inference_steps": 28,
+    "overrides": {},
+    "prompt": "cardboard box, object focus, brown cardboard box, wide and low, closed flat top, front view, simple tape line, no humans, solo, centered, full body, simple background, white background, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261203_105628",
+    "sampler": "Euler a",
+    "seed": 3987746831,
+    "style": "thick-line-flat",
+    "template": "object",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 1024
+  }
+}

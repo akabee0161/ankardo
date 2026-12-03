@@ -1,0 +1,14 @@
+name: 葉っぱ
+subject: [large green leaf, object focus]
+appearance: [single big green leaf, wide and broad, visible center vein, simple shape, standing upright]
+outfit: []
+items: []
+negative: [animal, human, branch, tree, plant, many leaves, flower, ground, shadow, colored background, insect]
+default_expression: normal
+expressions:
+  normal: []
+cutouts:
+  object:
+    background: matte
+    outputs:
+      - {suffix: "", box: [97, 94, 897, 894], width: 512}
