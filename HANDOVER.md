@@ -8,10 +8,12 @@
 3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
 段階: 実装（8 本中 5 本）
 次にやること:
-- 6 本目 `peekaboo`（隠れる場所の絵を forge で新しく作る。Modal の枚数と金額を先に伝える）の小さな計画を書く。1 本ごとの流れは docs/superpowers/plans/2026-11-26-chiiku-games-step3-template.md の「残りの 8 本」
+- 6 本目 `peekaboo`（いないいないばあ）の小さな計画は書いた（ブランチ `docs/peekaboo-plan`）。依頼者の承認を待つ。承認後、Task 1（「ばあ！」の声と試聴）・Task 2（隠れる場所の絵 3 つを forge で作る。生成は 18 枚・15 円前後、上限 30 円前後。生成の前に、もう一度伝える）から実装する
 - ひな形を次に直すときに、ISSUES.md の 5〜12 をまとめて入れる
 
 ## 知育ゲームの覚え書き
+
+- 6 本目の計画は、ブランチ `docs/peekaboo-plan` の docs/superpowers/plans/2026-12-03-peekaboo.md（PR なし・main に未マージ）。自由遊び（区切り・点なし）。隠れる絵は既存の 21 種類を使い、新しく作るのは隠れる場所の絵 3 つ（`shared-assets/chiiku/place/`）と「ばあ！」の声
 
 - 5 本目の計画は、ブランチ `docs/moji-to-e-plan` の docs/superpowers/plans/2026-12-01-word-picture-match.md（PR なし・main に未マージ）。字を出す最初のゲームなので、画面の字は `items.json` の `kana`（ひらがな）を使い、`label`・`reading`（カタカナ混じり）は使わない
 
