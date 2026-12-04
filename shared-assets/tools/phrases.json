@@ -8,7 +8,24 @@
     "nakama": "おなじ なかまは どれ？",
     "kore": "これは なに？",
     "moji": "この もじは どれ？",
-    "baa": "ばー！"
+    "baa": "ばー！",
+    "trace": "なぞってね",
+    "kana-3044": "い",
+    "kana-3046": "う",
+    "kana-304d": "き",
+    "kana-3059": "す",
+    "kana-305e": "ぞ",
+    "kana-3061": "ち",
+    "kana-3066": "て",
+    "kana-3068": "と",
+    "kana-306a": "な",
+    "kana-306b": "に",
+    "kana-306d": "ね",
+    "kana-3070": "ば",
+    "kana-3071": "ぱ",
+    "kana-3075": "ふ",
+    "kana-3076": "ぶ",
+    "kana-308a": "り"
   },
   "text": {
     "ask-elephant": "ゾウは どれ？"
@@ -20,7 +37,11 @@
     "nakama": { "phrase": -1, "offsets": [0.2312, 0.0], "rise": { "offset": 0.1156, "seconds": 0.15 }, "name_phrase": 0 },
     "kore": { "phrase": -1, "offsets": [0.2312, 0.0], "rise": { "offset": 0.1156, "seconds": 0.15 }, "name_phrase": 0 },
     "moji": { "phrase": -1, "offsets": [0.2312, 0.0], "rise": { "offset": 0.1156, "seconds": 0.15 }, "name_phrase": 0 },
-    "baa": { "phrase": 0, "base": 5.775, "offsets": [0.375, -0.375] }
+    "baa": { "phrase": 0, "base": 5.775, "offsets": [0.375, -0.375] },
+    "trace": { "phrase": 0, "relative": true, "offsets": [0.0, 0.3468, 0.3468, -0.3468, -0.1156] },
+    "kana-*": { "phrase": 0, "relative": true, "offsets": [0.0], "speed": 0.8, "pre": 0.15, "post": 0.25, "loudness": -20.0 },
+    "kana-3044": { "phrase": 0, "relative": true, "offsets": [0.289], "speed": 0.8, "pre": 0.15, "post": 0.25, "loudness": -20.0 },
+    "kana-3046": { "phrase": 0, "relative": true, "offsets": [0.289], "speed": 0.8, "pre": 0.15, "post": 0.25, "loudness": -20.0 }
   },
   "name_contour": {
     "cow": { "base": 5.805, "offsets": [-0.1734, 0.0] }
