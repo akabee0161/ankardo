@@ -1,0 +1,17 @@
+{
+  "slug": "peekaboo",
+  "title": "いないいないばあ",
+  "description": "草むら・箱・葉っぱの後ろに、絵が少しだけ見えています。タッチすると「ばー！」と出てきて、名前を言います。",
+  "playUrl": "/play/peekaboo/",
+  "genre": "education",
+  "devices": ["pc", "mobile-landscape"],
+  "controls": [
+    "草むら・箱・葉っぱをタッチすると、後ろから絵が出てきます",
+    "3つ出ると、次の場面になります。出てきた絵をもう一度タッチすると、名前をもう一度言います",
+    "左上のボタンを長押しすると、はじめの画面にもどります"
+  ],
+  "images": ["/screenshots/peekaboo/01.png"],
+  "ageRange": "2歳〜",
+  "players": "ひとり用",
+  "difficulty": "やさしめ"
+}
