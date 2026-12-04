@@ -8,7 +8,7 @@
 3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match・peekaboo は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
 段階: 実装（8 本中 6 本）
 次にやること:
-- 7 本目 `moji-trace`（もじなぞり）の小さな計画は書いた（ブランチ `docs/moji-trace-plan`）。依頼者の承認（計画の 8 点。特に判定の考え方と KanjiVG の扱い）を待つ。承認後、Task 1（声。字の読み方を試聴で選ぶ）から、別のセッションで実装する。そのあと 8 本目（うごくおえかき）
+- 7 本目 `moji-trace`（もじなぞり）の小さな計画は書いた（ブランチ `docs/moji-trace-plan`）。依頼者が承認済み（計画の 8 点。聞き直さない）。Task 1（声。字の読み方を試聴で選ぶ）から、別のセッションで実装する。そのあと 8 本目（うごくおえかき）
 - ひな形を次に直すときに、ISSUES.md の 5〜12 をまとめて入れる
 
 ## 知育ゲームの覚え書き
