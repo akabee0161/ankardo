@@ -5,15 +5,15 @@
 工程:
 1. 共通素材を作る（forge のコピー・21 種類の絵・声・鳴き声・copy-assets.sh）（完了）
 2. なまえタッチを作って公開する（完了）
-3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
-段階: 実装（8 本中 5 本）
+3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match・peekaboo は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
+段階: 実装（8 本中 6 本）
 次にやること:
-- 6 本目 `peekaboo`（いないいないばあ）の小さな計画は書いた（ブランチ `docs/peekaboo-plan`）。依頼者が承認済み（計画の 8 点。絵の置き場は `shared-assets/chiiku/place/`）。Task 1（「ばあ！」の声と試聴）・Task 2（隠れる場所の絵 3 つを forge で作る。生成は 18 枚・15 円前後、上限 30 円前後。生成の直前に、もう一度伝えて了承をもらう）から、別のセッションで実装する
+- 7 本目 `moji-trace`（もじなぞり）の小さな計画を書く（KanjiVG の取り込みとクレジット、なぞりの判定）。そのあと 8 本目（うごくおえかき）
 - ひな形を次に直すときに、ISSUES.md の 5〜12 をまとめて入れる
 
 ## 知育ゲームの覚え書き
 
-- 6 本目の計画は、ブランチ `docs/peekaboo-plan` の docs/superpowers/plans/2026-12-03-peekaboo.md（PR なし・main に未マージ）。自由遊び（区切り・点なし）。隠れる絵は既存の 21 種類を使い、新しく作るのは隠れる場所の絵 3 つ（`shared-assets/chiiku/place/`）と「ばあ！」の声
+- 6 本目の計画は、ブランチ `docs/peekaboo-plan` の docs/superpowers/plans/2026-12-03-peekaboo.md（PR なし・main に未マージ）。自由遊び（区切り・点なし）。隠れる絵は既存の 21 種類を使い、新しく作るのは隠れる場所の絵 3 つ（`shared-assets/chiiku/place/`）と「ばあ！」の声。実装・公開済み（リポジトリ peekaboo。素材は PR #53、カタログは PR #54）。声は「ばー！」（`phrases.json` の `single.baa`・`contour.baa`。依頼者が「ば」高め・「ー」低めで選んだ）。場所の絵は `build_images.py --places` で書き出す（forge の `characters/place-<id>/`）
 
 - 5 本目の計画は、ブランチ `docs/moji-to-e-plan` の docs/superpowers/plans/2026-12-01-word-picture-match.md（PR なし・main に未マージ）。字を出す最初のゲームなので、画面の字は `items.json` の `kana`（ひらがな）を使い、`label`・`reading`（カタカナ混じり）は使わない
 
