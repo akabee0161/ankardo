@@ -15,10 +15,15 @@ text・speaker・Engine の版が前回と同じ声は作り直さない。
 from __future__ import annotations
 
 import argparse
+import array
 import copy
+import fnmatch
 import hashlib
+import io
 import json
+import math
 import os
+import wave
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -76,6 +81,12 @@ def apply_contour(query: dict, contour: dict) -> bool:
     moras = target["moras"]
     if len(moras) != len(offsets):
         raise VoiceError(f"contour の offsets が {len(offsets)} 個だが、その句の mora は {len(moras)} 個")
+    if contour.get("relative"):
+        # Engine が付けた高さ（既定）に差を足す。声の無い mora（「っ」など。pitch 0）は、高さが無いので触らない
+        for mora, offset in zip(moras, offsets):
+            if mora["pitch"] > 0:
+                mora["pitch"] += offset
+        return False
     others = [
         m["pitch"] for i, p in enumerate(phrases) if i != index % len(phrases) for m in p["moras"] if m["pitch"] > 0
     ]
@@ -111,11 +122,42 @@ def apply_contour(query: dict, contour: dict) -> bool:
     return rise is not None
 
 
+STYLE_KEYS = {"speed": "speedScale", "pre": "prePhonemeLength", "post": "postPhonemeLength"}
+PEAK_LIMIT = 0.95
+
+
+def normalize_wav(wav: bytes, target_db: float) -> bytes:
+    """声のある部分（ピークの 5% を超える区間）の RMS を target_db（dBFS）にする。ピークが 95% を超えない範囲で上げる。
+    1 字だけの声は、字によって音量が 20 dB ほど違うので、そろえる。16 ビット・モノの WAV だけ扱う。"""
+    try:
+        with wave.open(io.BytesIO(wav)) as w:
+            if w.getsampwidth() != 2 or w.getnchannels() != 1:
+                raise VoiceError("WAV が 16 ビット・モノラルでない")
+            params = w.getparams()
+            samples = array.array("h")
+            samples.frombytes(w.readframes(w.getnframes()))
+    except (wave.Error, EOFError) as e:
+        raise VoiceError(f"WAV として読めない（音量をそろえられない）: {e}") from e
+    peak = max((abs(x) for x in samples), default=0)
+    active = [x for x in samples if abs(x) > peak * 0.05]
+    if not active:
+        return wav
+    rms_db = 20 * math.log10(math.sqrt(sum(x * x for x in active) / len(active)) / 32768)
+    gain = min(10 ** ((target_db - rms_db) / 20), PEAK_LIMIT * 32768 / peak)
+    out = array.array("h", (max(-32768, min(32767, int(round(x * gain)))) for x in samples))
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setparams(params)
+        w.writeframes(out.tobytes())
+    return buf.getvalue()
+
+
 def synthesize(
     text: str, speaker: int, base_url: str, is_kana: bool = False, contour: dict | None = None
 ) -> bytes:
     """is_kana=True なら text を AquesTalk 風の読み（' がアクセント、/ が区切り、? が疑問）として渡す。
-    contour があれば、合成の前に、アクセント句の pitch を apply_contour で決める。"""
+    contour があれば、合成の前に、アクセント句の pitch を apply_contour で決める。
+    contour の speed・pre・post は Engine の速さと前後の間（speedScale など）、loudness は合成後に音量をそろえる目標。"""
     params: dict = {"text": text, "speaker": speaker}
     if is_kana:
         params["is_kana"] = "true"
@@ -125,8 +167,14 @@ def synthesize(
         data = json.loads(query)
         if apply_contour(data, contour):
             synthesis_params["enable_interrogative_upspeak"] = "false"  # 上がりは contour の rise で決めた
+        for key, engine_key in STYLE_KEYS.items():
+            if key in contour:
+                data[engine_key] = contour[key]
         query = json.dumps(data, ensure_ascii=False).encode("utf-8")
-    return _request("POST", base_url, "/synthesis", synthesis_params, query)
+    wav = _request("POST", base_url, "/synthesis", synthesis_params, query)
+    if contour is not None and "loudness" in contour:
+        wav = normalize_wav(wav, contour["loudness"])
+    return wav
 
 
 def engine_version(base_url: str) -> str:
@@ -214,7 +262,8 @@ def load_phrases(
     if not isinstance(contours, dict):
         raise VoiceError(f"{where}: contour がオブジェクトでない")
     for key, spec in contours.items():
-        if key not in templates and key not in single:
+        # キーに * があれば、一致する templates・single すべてに当てはまる（ファイルの名前の照合。完全一致が優先）
+        if not any(fnmatch.fnmatchcase(name, key) for name in (*templates, *single)):
             raise VoiceError(f"{where}: contour.{key} が、templates にも single にも無い")
         if not isinstance(spec, dict):
             raise VoiceError(f"{where}: contour.{key} がオブジェクトでない")
@@ -237,6 +286,15 @@ def load_phrases(
             and rise["seconds"] > 0
         ):
             raise VoiceError(f"{where}: contour.{key}.rise は {{\"offset\": 数, \"seconds\": 正の数}} の形でない")
+        if "relative" in spec and not isinstance(spec["relative"], bool):
+            raise VoiceError(f"{where}: contour.{key}.relative が true/false でない")
+        if spec.get("relative") and ("rise" in spec or "base" in spec):
+            raise VoiceError(f"{where}: contour.{key} は relative（既定からの差）と rise・base を一緒に使えない")
+        for style_key in STYLE_KEYS:
+            if style_key in spec and not (_is_number(spec[style_key]) and spec[style_key] > (0 if style_key == "speed" else -1e-9)):
+                raise VoiceError(f"{where}: contour.{key}.{style_key} が{'正の' if style_key == 'speed' else '0 以上の'}数でない")
+        if "loudness" in spec and not (_is_number(spec["loudness"]) and spec["loudness"] < 0):
+            raise VoiceError(f"{where}: contour.{key}.loudness が 0 より小さい数（dBFS）でない")
 
     item_ids = {item_id for item_id, _ in items}
     name_contours = data.get("name_contour", {})
@@ -257,8 +315,16 @@ def load_phrases(
         if "name_phrase" in spec and (not isinstance(spec["name_phrase"], int) or isinstance(spec["name_phrase"], bool)):
             raise VoiceError(f"{where}: contour.{key}.name_phrase が整数でない")
 
+    def find_contour(key: str) -> dict | None:
+        if key in contours:
+            return contours[key]
+        for pattern, spec in contours.items():
+            if "*" in pattern and fnmatch.fnmatchcase(key, pattern):
+                return spec
+        return None
+
     def contour_of(key: str, item_id: str | None) -> dict | None:
-        spec = contours.get(key)
+        spec = find_contour(key)
         if item_id is None or item_id not in name_contours:
             return spec
         if spec is None or "name_phrase" not in spec:
@@ -272,7 +338,7 @@ def load_phrases(
                 (f"{key}-{item_id}", template.replace("{reading}", reading), False, contour_of(key, item_id))
             )
     for key, text in single.items():
-        entries.append((key, text, False, contours.get(key)))
+        entries.append((key, text, False, find_contour(key)))
 
     seen: set[str] = set()
     for name, _, _, _ in entries:

@@ -14,6 +14,7 @@ class FakeEngine:
 
     def __init__(self):
         self.requests: list[tuple[str, str, dict, bytes]] = []
+        self.wav: bytes | None = None
         outer = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -57,6 +58,9 @@ class FakeEngine:
                     self._send(json.dumps(q, ensure_ascii=False).encode(), "application/json")
                 elif url.path == "/synthesis":
                     q = json.loads(body)
+                    if outer.wav is not None:  # 音量をそろえる処理を試すときだけ、本物の WAV を返す
+                        self._send(outer.wav, "audio/wav")
+                        return
                     self._send(b"RIFFfakeWAVE" + q["text"].encode() + b"@" + query["speaker"][0].encode(), "audio/wav")
                 else:
                     self.send_error(404)
@@ -654,3 +658,171 @@ def test_real_phrases_make_the_peekaboo_phrase():
     assert contour["phrase"] == 0
     assert contour["offsets"][0] > 0 > contour["offsets"][1]
     assert "rise" not in contour  # 問いかけではないので、語尾は上げない
+
+
+def test_real_phrases_make_the_trace_phrase_and_a_reading_for_every_first_kana():
+    # もじなぞり（moji-trace）の「なぞってね」と、なぞる字（kana の最初の 1 字）の読み。ファイル名は kana-<コードポイント 16 進>
+    items = json.loads(voice.DEFAULT_ITEMS.read_text(encoding="utf-8"))["items"]
+    entries, _ = voice.load_phrases(voice.DEFAULT_PHRASES, [(i["id"], i["reading"]) for i in items])
+    by_name = {name: text for name, text, _, _ in entries}
+    assert by_name["trace"] == "なぞってね"
+    for item in items:
+        first = item["kana"][0]
+        assert f"kana-{ord(first):x}" in by_name, f"{item['id']} の最初の字 {first} の読みが phrases.json に無い"
+
+
+# ---- 既定からの差（relative）・合成のパラメーター・音量そろえ（もじなぞりの声のため） ----
+
+SEMITONE = 0.0578
+
+
+def make_wav(samples, rate=24000):
+    import array
+    import io
+    import wave
+
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(array.array("h", samples).tobytes())
+    return buf.getvalue()
+
+
+def active_rms_db(wav):
+    import array
+    import io
+    import math
+    import wave
+
+    with wave.open(io.BytesIO(wav)) as w:
+        s = array.array("h")
+        s.frombytes(w.readframes(w.getnframes()))
+    peak = max(abs(x) for x in s)
+    active = [x for x in s if abs(x) > peak * 0.05]
+    return 20 * math.log10(math.sqrt(sum(x * x for x in active) / len(active)) / 32768)
+
+
+def test_apply_contour_relative_adds_the_offsets_to_the_pitch_the_engine_chose():
+    q = query_of([5.5, 5.6, 0.0, 6.0, 6.1])
+    voice.apply_contour(q, {"phrase": 0, "relative": True, "offsets": [0.0, 0.3, 0.3, -0.3, -0.1]})
+    assert pitches(q, 0) == [5.5, 5.9, 0.0, 5.7, 6.0]  # 声の無い mora（pitch 0）は 0 のまま
+
+
+def test_apply_contour_relative_does_not_use_the_other_phrases_as_a_base():
+    q = query_of([5.0], [9.0])
+    voice.apply_contour(q, {"phrase": 0, "relative": True, "offsets": [0.2]})
+    assert pitches(q, 0) == [5.2]
+
+
+def test_synthesize_sends_the_speed_and_the_pauses_from_the_contour(engine):
+    voice.synthesize("い", 3, engine.url, False, {"phrase": 0, "relative": True, "offsets": [0.0], "speed": 0.8, "pre": 0.15, "post": 0.25})
+    body = json.loads([r for r in engine.requests if r[1] == "/synthesis"][0][3])
+    assert (body["speedScale"], body["prePhonemeLength"], body["postPhonemeLength"]) == (0.8, 0.15, 0.25)
+
+
+def test_synthesize_without_those_keys_leaves_the_engine_defaults_alone(engine):
+    voice.synthesize("い", 3, engine.url, False, {"phrase": 0, "offsets": [0.0]})
+    body = json.loads([r for r in engine.requests if r[1] == "/synthesis"][0][3])
+    assert "speedScale" not in body and "prePhonemeLength" not in body and "postPhonemeLength" not in body
+
+
+def test_normalize_wav_brings_the_voiced_part_to_the_target_loudness():
+    quiet = make_wav([0, 300, -300, 280, -280, 0, 0] * 2000)
+    loud = voice.normalize_wav(quiet, -20.0)
+    assert abs(active_rms_db(loud) - (-20.0)) < 0.3
+
+
+def test_normalize_wav_never_clips_a_wave_with_a_sharp_peak():
+    wave_with_spike = make_wav([0, 100, -100] * 3000 + [20000])
+    out = voice.normalize_wav(wave_with_spike, -10.0)
+    import array
+    import io
+    import wave
+
+    with wave.open(io.BytesIO(out)) as w:
+        s = array.array("h")
+        s.frombytes(w.readframes(w.getnframes()))
+    assert max(abs(x) for x in s) <= 0.95 * 32768 + 1
+
+
+def test_normalize_wav_rejects_something_that_is_not_a_wav():
+    with pytest.raises(voice.VoiceError) as e:
+        voice.normalize_wav(b"RIFFfakeWAVE", -20.0)
+    assert "WAV" in str(e.value)
+
+
+def test_synthesize_normalizes_when_the_contour_asks_for_a_loudness(engine):
+    engine.wav = make_wav([0, 200, -200, 180, -180, 0] * 2000)
+    wav = voice.synthesize("い", 3, engine.url, False, {"phrase": 0, "relative": True, "offsets": [0.0], "loudness": -20.0})
+    assert abs(active_rms_db(wav) - (-20.0)) < 0.3
+
+
+def test_synthesize_leaves_the_loudness_alone_without_the_key(engine):
+    engine.wav = make_wav([0, 200, -200, 180, -180, 0] * 2000)
+    assert voice.synthesize("い", 3, engine.url, False, {"phrase": 0, "offsets": [0.0]}) == engine.wav
+
+
+def single_phrases(tmp_path, contour):
+    return write_phrases(tmp_path, templates={"ask": "{reading}は どれ？"}, single={"kana-3044": "い", "kana-3046": "う"}, contour=contour)
+
+
+STYLE = {"relative": True, "speed": 0.8, "pre": 0.15, "post": 0.25, "loudness": -20.0}
+
+
+def test_a_wildcard_contour_applies_to_every_matching_single_and_an_exact_key_wins(items_path, tmp_path):
+    contour = {"kana-*": {"phrase": 0, "offsets": [0.0], **STYLE}, "kana-3044": {"phrase": 0, "offsets": [0.289], **STYLE}}
+    entries, _ = voice.load_phrases(single_phrases(tmp_path, contour), [("dog", "いぬ")])
+    by_name = {name: c for name, _, _, c in entries}
+    assert by_name["kana-3044"]["offsets"] == [0.289]
+    assert by_name["kana-3046"]["offsets"] == [0.0]
+    assert by_name["kana-3046"]["loudness"] == -20.0
+
+
+def test_a_wildcard_contour_that_matches_nothing_is_reported(items_path, tmp_path):
+    with pytest.raises(voice.VoiceError) as e:
+        voice.load_phrases(single_phrases(tmp_path, {"moji-*": {"phrase": 0, "offsets": [0.0]}}), [("dog", "いぬ")])
+    assert "moji-*" in str(e.value)
+
+
+@pytest.mark.parametrize(
+    "key, value",
+    [("speed", 0), ("speed", "ゆっくり"), ("pre", -0.1), ("post", True), ("loudness", "大きく"), ("relative", "yes")],
+)
+def test_a_broken_style_value_names_the_entry(items_path, tmp_path, key, value):
+    contour = {"kana-3044": {"phrase": 0, "offsets": [0.0], key: value}}
+    with pytest.raises(voice.VoiceError) as e:
+        voice.load_phrases(single_phrases(tmp_path, contour), [("dog", "いぬ")])
+    assert f"contour.kana-3044.{key}" in str(e.value)
+
+
+def test_relative_cannot_be_combined_with_rise_or_base(items_path, tmp_path):
+    for extra in ({"rise": {"offset": 0.1, "seconds": 0.1}}, {"base": 5.8}):
+        contour = {"kana-3044": {"phrase": 0, "offsets": [0.0], "relative": True, **extra}}
+        with pytest.raises(voice.VoiceError) as e:
+            voice.load_phrases(single_phrases(tmp_path, contour), [("dog", "いぬ")])
+        assert "relative" in str(e.value)
+
+
+def test_real_trace_phrase_uses_the_arrow_pitch_the_requester_chose():
+    # な→ ぞ↑ っ↑ て↓ ね↓: 既定から、ぞ・っ は半音 6 上、て は半音 6 下、ね は半音 2 下。「っ」は声が無いので効かない
+    items = json.loads(voice.DEFAULT_ITEMS.read_text(encoding="utf-8"))["items"]
+    entries, _ = voice.load_phrases(voice.DEFAULT_PHRASES, [(i["id"], i["reading"]) for i in items])
+    contour = {name: c for name, _, _, c in entries}["trace"]
+    assert contour["relative"] is True and contour["phrase"] == 0
+    expected = [0, 6, 6, -6, -2]
+    assert [round(o / SEMITONE) for o in contour["offsets"]] == expected
+    assert "loudness" not in contour  # 試聴で選んだのは、音量をそろえていない声
+
+
+def test_real_kana_voices_use_the_chosen_style_and_i_and_u_are_five_semitones_higher():
+    items = json.loads(voice.DEFAULT_ITEMS.read_text(encoding="utf-8"))["items"]
+    entries, _ = voice.load_phrases(voice.DEFAULT_PHRASES, [(i["id"], i["reading"]) for i in items])
+    kana = {name: (text, c) for name, text, _, c in entries if name.startswith("kana-")}
+    assert len(kana) == 16
+    for name, (text, c) in kana.items():
+        assert len(text) == 1, name  # 1 字だけ読む（A 案）
+        assert (c["speed"], c["pre"], c["post"], c["loudness"]) == (0.8, 0.15, 0.25, -20.0), name
+        semis = round(c["offsets"][0] / SEMITONE)
+        assert semis == (5 if name in ("kana-3044", "kana-3046") else 0), name

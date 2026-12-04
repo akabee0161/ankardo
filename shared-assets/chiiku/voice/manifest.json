@@ -760,6 +760,261 @@
           -0.375
         ]
       }
+    },
+    "trace": {
+      "text": "なぞってね",
+      "sha256": "41f63cca955d91e62136cd997e59360e30f671af6646ecd00dabb533ab28cb87",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0,
+          0.3468,
+          0.3468,
+          -0.3468,
+          -0.1156
+        ]
+      }
+    },
+    "kana-3044": {
+      "text": "い",
+      "sha256": "f04997460decae8422ce720d9fa36cf6a79daab37b80232ef49709bc45e09206",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.289
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-3046": {
+      "text": "う",
+      "sha256": "5e50a300078d9dcb2ca82f2499311195be776fe5989c42b1517d802fc3fe5c64",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.289
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-304d": {
+      "text": "き",
+      "sha256": "7ed007e5ec507aaedbbb1869eddded911b03cc2b0e86d822f45f247844e29d11",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-3059": {
+      "text": "す",
+      "sha256": "b8b09bba398c92fe27d3b367df97d8fefaea21df996956c9e05956876554a522",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-305e": {
+      "text": "ぞ",
+      "sha256": "16081c77ab29433ae7b24c6a390fba74b47a318ef1a026f4c5a650ae79784870",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-3061": {
+      "text": "ち",
+      "sha256": "bf4c772afdf46ee518af2fd9f81670e9b99c5821a1d220358a4033f7a9d1695d",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-3066": {
+      "text": "て",
+      "sha256": "1f6c1190ff1fa2a5036df2c4f62757921c73b0721dce856894e06a0b578e38d1",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-3068": {
+      "text": "と",
+      "sha256": "fc4551499eb4a9da5f624732dd6e636c770a09d7de7fef519468d29682acbe1f",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-306a": {
+      "text": "な",
+      "sha256": "9e2aa5581176a6a5614205d069a1206178c534383571db7bfada89b705a5867f",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-306b": {
+      "text": "に",
+      "sha256": "cd48505722a93574821ab4fde409a77325595e4ab5bdaf745774af295deca36f",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-306d": {
+      "text": "ね",
+      "sha256": "ce4a913c1a1dc64ded8686fabaca5921032c73f78e70bfe676e8d43b68ba38ac",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-3070": {
+      "text": "ば",
+      "sha256": "b8929801f3ac05ce7fe16fb8c9f91e047b2e15a0079306ee7664c724397d38d0",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-3071": {
+      "text": "ぱ",
+      "sha256": "82fe0b9f32b8ac3d0196a43fe955be1ae61055b4e905f7879d35302e7b066fd6",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-3075": {
+      "text": "ふ",
+      "sha256": "fe23f29f280193053be15931d9d59c49f598495cf707822e82c760b4e91e18f9",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-3076": {
+      "text": "ぶ",
+      "sha256": "67d80a74b1dc7cec48cad9fc0601c2e84e169090d928353e598922db106dc478",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
+    },
+    "kana-308a": {
+      "text": "り",
+      "sha256": "2597ed7b5a156808d242d8be4a2bc8997b2a7f9f3028cfab38870246a21833f2",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0
+        ],
+        "speed": 0.8,
+        "pre": 0.15,
+        "post": 0.25,
+        "loudness": -20.0
+      }
     }
   }
 }
