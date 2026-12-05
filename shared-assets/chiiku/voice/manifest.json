@@ -776,6 +776,38 @@
         ]
       }
     },
+    "kaite": {
+      "text": "かいてね",
+      "sha256": "bdb8fa44b04ce9b636eb4a9671fd04ffaccfab1d66a47819e89258ee7929cc5f",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0,
+          0.4624,
+          -0.2312,
+          -0.2312
+        ]
+      }
+    },
+    "nutte": {
+      "text": "ぬってね",
+      "sha256": "546ea6fcc220c49e115825962f94c79b5ebf337ad04165700fcc2ad78575735b"
+    },
+    "dekita": {
+      "text": "できたね",
+      "sha256": "99b25af50321f716ad9e4f73975fca1237298f103121e3bb664565e927cd4d66",
+      "contour": {
+        "phrase": 0,
+        "relative": true,
+        "offsets": [
+          0.0,
+          -0.4624,
+          -0.4624,
+          -0.2312
+        ]
+      }
+    },
     "kana-3044": {
       "text": "い",
       "sha256": "f04997460decae8422ce720d9fa36cf6a79daab37b80232ef49709bc45e09206",
