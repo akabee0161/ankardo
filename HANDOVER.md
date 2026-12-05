@@ -8,10 +8,12 @@
 3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match・peekaboo・moji-trace は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
 段階: 実装（8 本中 7 本）
 次にやること:
-- 8 本目 `draw-and-move`（うごくおえかき・ぬりえ。一番大きい。線画 21 種類と場面の絵を新しく作る。Phaser を使うかはそのとき決める）の小さな計画を書く
+- 8 本目 `draw-and-move`（うごくおえかき・ぬりえ）の小さな計画は書いた（ブランチ `docs/draw-and-move-plan`）。依頼者の承認を待つ。承認後は Task 1（犬の絵の欠けを直す）から、別のセッションで実装する
 - ひな形を次に直すときに、ISSUES.md の 5〜15 をまとめて入れる
 
 ## 知育ゲームの覚え書き
+
+- 8 本目の計画は、ブランチ `docs/draw-and-move-plan` の docs/superpowers/plans/2026-12-05-draw-and-move.md（PR なし・main に未マージ）。Phaser は使わない。線画は既存の絵から自動で作り（16 種類）、弱い 5 種類（とんぼ・パン・いちご・ちょうちょ・スパゲッティ）だけ Modal で生成する。場面は CSS・SVG。犬の絵に欠けがあり（依頼者が発見）、Task 1 で直す。公開中の 7 本は素材をコピーし直すまで欠けたまま
 
 - 7 本目の計画は、ブランチ `docs/moji-trace-plan` の docs/superpowers/plans/2026-12-04-moji-trace.md（PR なし・main に未マージ）。実装・公開済み（リポジトリ moji-trace。声は PR #55、カタログは PR #56）。書き始めの丸は半径 6.5（依頼者が見本から選んだ）。なぞる字は `kana` の最初の 1 字で 16 種類（濁音・半濁音を含む）。筆順データは KanjiVG（CC BY-SA 3.0）を折れ線にしたもので、使わないゲームに配らないよう、共通素材に入れず moji-trace のリポジトリだけに置く
 
