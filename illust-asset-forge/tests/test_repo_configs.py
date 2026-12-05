@@ -71,12 +71,16 @@ def test_default_style_exists():
 @pytest.mark.parametrize("char_id", CHARACTER_IDS)
 def test_characters_follow_default_style(char_id):
     data = yaml.safe_load((ROOT / "characters" / char_id / "character.yaml").read_text(encoding="utf-8"))
-    assert "style" not in data
+    if char_id.startswith("line-"):
+        # ぬりえの線画だけは、デフォルト（monochrome・colorful を避ける）と逆の白黒の線画なので、専用の画風を使う
+        assert data["style"] == "coloring-line"
+    else:
+        assert "style" not in data
 
 
 def test_style_candidates_exist():
     names = sorted(p.stem for p in (ROOT / "styles").glob("*.yaml"))
-    assert names == ["color-anime", "retro-anime", "soft-cel", "soft-painterly", "thick-line-flat", "watercolor"]
+    assert names == ["color-anime", "coloring-line", "retro-anime", "soft-cel", "soft-painterly", "thick-line-flat", "watercolor"]
     for name in names:
         load_style(ROOT, name)
 

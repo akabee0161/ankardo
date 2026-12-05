@@ -1,0 +1,53 @@
+{
+  "cutouts": {
+    "object": {
+      "background": "colors",
+      "clear_colors": [
+        {
+          "max_gb": 40,
+          "max_rg": 20,
+          "min": 215
+        }
+      ],
+      "erase": [],
+      "outputs": [
+        {
+          "box": [
+            0,
+            0,
+            1024,
+            1024
+          ],
+          "suffix": "",
+          "width": 512
+        }
+      ],
+      "source_sha256": {
+        "object.png": "b12c561484cb88369d211639fc4d5b6729970e2dfd8f8054e1ef7ea7f6172a91"
+      }
+    }
+  },
+  "object.png": {
+    "character": "line-spaghetti",
+    "commit": "3075da8+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1024,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "color, colorful, gradient, shading, tiny details, hatching, screentone, grey fill, monochrome fill, lowres, bad anatomy, text, error, cropped, worst quality, low quality, signature, watermark, blurry, 3d, realistic, shadow, background, border, frame, human, multiple views, out of frame, fork, sauce, meatballs, many thin lines, table",
+    "num_inference_steps": 28,
+    "overrides": {},
+    "prompt": "spaghetti, food focus, round plate of spaghetti, very simple, few large shapes, thick noodles in a round pile, a few large swirls, no humans, solo, centered, full body, simple background, white background, coloring book page, line art, thick uniform black outline, white fill, no shading, no color, simple shapes, for toddlers, masterpiece, absurdres",
+    "run_id": "20261205_101546",
+    "sampler": "Euler a",
+    "seed": 1979215326,
+    "style": "coloring-line",
+    "template": "object",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 1024
+  }
+}

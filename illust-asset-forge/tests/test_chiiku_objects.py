@@ -20,6 +20,8 @@ OBJECT_IDS = [
 SAMPLE_IDS = ["knight", "mage", "schoolboy", "schoolgirl"]
 # いないいないばあの、隠れる場所（2026-12-03）。隠れる絵（OBJECT_IDS）の前に重ねる
 PLACE_IDS = ["place-grass", "place-box", "place-leaf"]
+# うごくおえかき・ぬりえの線画のうち、forge で生成した 3 種類（2026-12-05。残りの 18 種類は既存の絵から自動で作る）。画風は styles/coloring-line.yaml
+LINE_IDS = ["line-bread", "line-strawberry", "line-spaghetti"]
 
 
 def _prompt(char_id):
@@ -54,10 +56,10 @@ def test_every_object_has_cutout(char_id):
 
 def test_no_extra_characters_named_like_objects():
     ids = sorted(p.name for p in (ROOT / "characters").iterdir() if p.is_dir())
-    assert ids == sorted(OBJECT_IDS + SAMPLE_IDS + PLACE_IDS)
+    assert ids == sorted(OBJECT_IDS + SAMPLE_IDS + PLACE_IDS + LINE_IDS)
 
 
-@pytest.mark.parametrize("char_id", OBJECT_IDS + PLACE_IDS)
+@pytest.mark.parametrize("char_id", OBJECT_IDS + PLACE_IDS + LINE_IDS)
 def test_every_object_is_cropped_to_a_square_inside_the_source(char_id):
     # 絵の大きさをそろえる方針: 絵の長い辺が枠の約 90% になる正方形で、元の絵（1024）から切り出す。
     # box が null（全体）だと、てんとうむし 8%・ぞう 71% のように、枠に占める大きさがばらつく

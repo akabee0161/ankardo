@@ -1,0 +1,15 @@
+name: ぬりえ パン
+style: coloring-line
+subject: [bread, food focus]
+appearance: [single slice of bread, square shape with rounded top, thick crust outline]
+outfit: []
+items: []
+negative: [butter, jam, plate, multiple slices, toast marks]
+default_expression: normal
+expressions:
+  normal: []
+cutouts:
+  object:
+    background: matte
+    outputs:
+      - {suffix: "", box: [59, 56, 1018, 1015], width: 512}

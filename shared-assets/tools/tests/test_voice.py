@@ -826,3 +826,22 @@ def test_real_kana_voices_use_the_chosen_style_and_i_and_u_are_five_semitones_hi
         assert (c["speed"], c["pre"], c["post"], c["loudness"]) == (0.8, 0.15, 0.25, -20.0), name
         semis = round(c["offsets"][0] / SEMITONE)
         assert semis == (5 if name in ("kana-3044", "kana-3046") else 0), name
+
+
+def test_real_phrases_make_the_draw_and_move_phrases():
+    # うごくおえかき・ぬりえ（draw-and-move）の「かいてね」「ぬってね」「できたね」。依頼者が矢印で決めた言い方（矢印 1 つ = 半音 4）
+    items = json.loads(voice.DEFAULT_ITEMS.read_text(encoding="utf-8"))["items"]
+    entries, _ = voice.load_phrases(voice.DEFAULT_PHRASES, [(i["id"], i["reading"]) for i in items])
+    by_name = {name: (text, contour) for name, text, _, contour in entries}
+    assert by_name["kaite"][0] == "かいてね"
+    assert by_name["nutte"][0] == "ぬってね"
+    assert by_name["dekita"][0] == "できたね"
+    arrow = 4 * SEMITONE
+    # か→ い↑↑ て↓ ね↓
+    assert by_name["kaite"][1]["relative"] is True
+    assert by_name["kaite"][1]["offsets"] == pytest.approx([0.0, 2 * arrow, -arrow, -arrow])
+    # ぬってね は Engine の既定のまま（高さの直しは無い）
+    assert by_name["nutte"][1] is None
+    # で→ き↓↓ た↓↓ ね↓
+    assert by_name["dekita"][1]["relative"] is True
+    assert by_name["dekita"][1]["offsets"] == pytest.approx([0.0, -2 * arrow, -2 * arrow, -arrow])

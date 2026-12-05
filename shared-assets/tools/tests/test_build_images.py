@@ -110,3 +110,39 @@ def test_cli_places_flag_builds_places_and_leaves_img_alone(tmp_path):
     code = build_images.cli(["--places", "--forge", str(tmp_path / "forge"), "--out", str(out)])
     assert code == 0
     assert sorted(p.name for p in out.iterdir()) == ["box.webp", "grass.webp", "leaf.webp"]
+
+
+def make_lines_forge(root: Path, ids: list[str]) -> None:
+    # 生成した線画: 外側は透明、内側は紙のベージュ、輪郭は黒
+    from PIL import ImageDraw
+
+    for i in ids:
+        d = root / "characters" / f"line-{i}"
+        d.mkdir(parents=True)
+        im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(im)
+        draw.rectangle((100, 100, 400, 400), fill=(0, 0, 0, 255))
+        draw.rectangle((104, 104, 396, 396), fill=(231, 221, 212, 255))
+        im.save(d / "object.png")
+
+
+def test_lines_whiten_the_paper_and_keep_the_outline(tmp_path):
+    make_lines_forge(tmp_path / "forge", ["bread", "strawberry", "spaghetti"])
+    out = tmp_path / "line"
+    written = build_images.build_lines(tmp_path / "forge", out)
+    assert sorted(p.name for p in written) == ["bread.webp", "spaghetti.webp", "strawberry.webp"]
+    im = Image.open(out / "bread.webp").convert("RGBA")
+    assert im.getpixel((0, 0))[3] == 0  # 外側は透明
+    r, g, b, a = im.getpixel((250, 250))
+    assert a == 255 and min(r, g, b) > 245  # 内側は白
+    r, g, b, a = im.getpixel((101, 250))
+    assert a == 255 and max(r, g, b) < 60  # 輪郭は黒
+
+
+def test_lines_do_not_remove_the_other_line_pictures(tmp_path):
+    make_lines_forge(tmp_path / "forge", ["bread", "strawberry", "spaghetti"])
+    out = tmp_path / "line"
+    out.mkdir()
+    (out / "dog.webp").write_bytes(b"keep")  # 既存の絵から作った線画（build_lineart.py）
+    build_images.build_lines(tmp_path / "forge", out)
+    assert (out / "dog.webp").read_bytes() == b"keep"

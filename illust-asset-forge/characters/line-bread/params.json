@@ -1,0 +1,50 @@
+{
+  "cutouts": {
+    "object": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [],
+      "matte_sha256": {
+        "object.png": "b154fb7872232ca318acba1f5e2f729235c13b0ce2e72cf788051cb4c421eca4"
+      },
+      "outputs": [
+        {
+          "box": [
+            59,
+            56,
+            1018,
+            1015
+          ],
+          "suffix": "",
+          "width": 512
+        }
+      ],
+      "source_sha256": {
+        "object.png": "ea085dd79e615ea8610e2a498bba09aa72e25d2f14fc34f0af953d19b1640c6b"
+      }
+    }
+  },
+  "object.png": {
+    "character": "line-bread",
+    "commit": "3075da8+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1024,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "color, colorful, gradient, shading, tiny details, hatching, screentone, grey fill, monochrome fill, lowres, bad anatomy, text, error, cropped, worst quality, low quality, signature, watermark, blurry, 3d, realistic, shadow, background, border, frame, human, multiple views, out of frame, butter, jam, plate, multiple slices, toast marks",
+    "num_inference_steps": 28,
+    "overrides": {},
+    "prompt": "bread, food focus, single slice of bread, square shape with rounded top, thick crust outline, no humans, solo, centered, full body, simple background, white background, coloring book page, line art, thick uniform black outline, white fill, no shading, no color, simple shapes, for toddlers, masterpiece, absurdres",
+    "run_id": "20261205_100908",
+    "sampler": "Euler a",
+    "seed": 700862909,
+    "style": "coloring-line",
+    "template": "object",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 1024
+  }
+}
