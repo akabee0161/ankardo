@@ -99,3 +99,28 @@
 - 起きること（レビューの指摘で、検証は取れていない）: 子どもが指をすべらせて触ると `click` が起きず、始まらないことがある。ほかの触れて選ぶボタンは `attachActivate`（触れた瞬間・キー・`click` のすべてに応える）を使う決まり
 - 見送る理由: 「はじめる」は大きなボタンで、親が押す場面も多い。`unlock`（音の解禁）を触れた処理の中で呼ぶ順序を変えると、iOS Safari で音が出なくなるおそれがあり、実機の確認なしには直せない
 - 直すなら: `attachActivate(start, …)` に替え、`started` の確認と `unlock` → `onStart` の同期の順序を保つ。iOS Safari の実機で、音が鳴ることを確かめる。ひな形に入れてから各ゲームへ写す
+
+## moji-trace の PR #1 のレビュー指摘のうち、見送ったもの（2026-12-05）
+
+既存の 5（`activate` の件）・8（deploy の `concurrency`）・12（タイトル画面の「はじめる」）は、この PR でも同じ指摘が出た。追記しない。下の 3 件は新しい。ひな形を次に直すときにまとめて入れる。
+
+### 13. `audio.ts` の読み込みがタイムアウトしても、元の `fetch` が残る
+
+- 場所: `src/common/audio.ts`（`Promise.race([loading, timedOut])`。`fetch(url)` は `fetchFn` の既定値）
+- 起きること: 期限が切れると `Promise.race` だけが失敗し、元の `fetch` は止まらずに通信と読み込みを続ける。回線が遅いと、使わない音のデータを取り続ける
+- 見送る理由: 期限切れは回線が極端に遅いときだけで、残った `fetch` がゲームの動きを妨げない
+- 直すなら: 取得ごとに `AbortController` を作って `fetch` に `signal` を渡し、期限切れで `abort()` する。`fetchFn` の型に `signal` を足し、テストの偽の `fetchFn` も合わせる。ひな形に入れてから各ゲームへ写す
+
+### 14. `help.ts` の「？」の開閉が `click` だけで、`attachActivate` を使っていない
+
+- 場所: `src/common/help.ts`（`open`・`closeButton` の `addEventListener('click', …)`）
+- 起きること: 触れて選ぶボタンは `attachActivate`（触れた瞬間・キー・`click` のすべてに応える）を使う決まりだが、「？」は `click` だけ。指をすべらせて触ると `click` が起きず、開閉できないことがある（12 と同じ種類）
+- 見送る理由: 「？」は親が使う小さなボタンで、子どもの遊びの流れに入らない
+- 直すなら: `attachActivate(open, …)`・`attachActivate(closeButton, …)` に替え、開いた直後に同じ操作の `click` で閉じないことをテストで確かめる。ひな形に入れてから各ゲームへ写す
+
+### 15. `round-end.ts` の「つづける」「やめる」が `click` だけで、`attachActivate` を使っていない
+
+- 場所: `src/common/round-end.ts`（`continueButton`・`quitButton` の `addEventListener('click', decide(…))`）
+- 起きること: 5 問の区切りの画面のボタンが `click` だけで、指をすべらせて触ると反応しないことがある（12・14 と同じ種類）
+- 見送る理由: 区切りの画面は、親が押す場面も多い。`decided`（二重に決めない）の確認は `click` でも効いている
+- 直すなら: `decide` は残し、`attachActivate(continueButton, decide(onContinue))`・`attachActivate(quitButton, decide(onQuit))` に渡す。ひな形に入れてから各ゲームへ写す
