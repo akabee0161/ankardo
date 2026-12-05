@@ -1,0 +1,17 @@
+{
+  "slug": "moji-trace",
+  "title": "もじなぞり",
+  "description": "絵の名前の最初のひらがなを、薄いお手本の字の上から、書き順どおりに指でなぞります。なぞれると、字の読み方と名前を言います。",
+  "playUrl": "/play/moji-trace/",
+  "genre": "education",
+  "devices": ["pc", "mobile-landscape"],
+  "controls": [
+    "丸と矢印のところから、番号の順に、お手本の字を指でなぞります",
+    "なぞれると、字の読み方と絵の名前を言います。まちがえても何度でもやり直せます",
+    "左上のボタンを長押しすると、はじめの画面にもどります"
+  ],
+  "images": ["/screenshots/moji-trace/01.png"],
+  "ageRange": "4歳〜",
+  "players": "ひとり用",
+  "difficulty": "ふつう"
+}
