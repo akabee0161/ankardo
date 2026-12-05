@@ -1,0 +1,17 @@
+name: ぬりえ スパゲッティ
+style: coloring-line
+subject: [spaghetti, food focus]
+appearance: [round plate of spaghetti, very simple, few large shapes, thick noodles in a round pile, a few large swirls]
+outfit: []
+items: []
+negative: [fork, sauce, meatballs, many thin lines, table]
+default_expression: normal
+expressions:
+  normal: []
+cutouts:
+  object:
+    background: colors
+    clear_colors:
+      - {min: 215, max_rg: 20, max_gb: 40}
+    outputs:
+      - {suffix: "", box: [0, 0, 1024, 1024], width: 512}

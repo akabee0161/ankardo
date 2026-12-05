@@ -114,6 +114,46 @@ def test_build_stops_without_writing_when_size_differs(tmp_path):
     assert not out.exists()
 
 
-def test_default_ids_are_the_sixteen_items_that_can_be_made_automatically():
-    assert len(build_lineart.AUTO_IDS) == 16
-    assert not {"dragonfly", "bread", "strawberry", "butterfly", "spaghetti"} & set(build_lineart.AUTO_IDS)
+def test_generated_pale_line_stays_visible_with_the_generated_thresholds():
+    # 生成した線画の線は薄い灰色（輝度 約 110）で、紙は輝度 約 225。元の絵用のしきい値では線が白に飛ぶ
+    im = blank()
+    d = ImageDraw.Draw(im)
+    d.rectangle((100, 100, 300, 300), fill=(225, 220, 210, 255))
+    d.rectangle((100, 200, 300, 202), fill=(110, 110, 110, 255))
+    default = build_lineart.make_lineart(im)
+    generated = build_lineart.make_lineart(im, dark=build_lineart.GEN_DARK, light=build_lineart.GEN_LIGHT)
+    assert gray(default, (200, 201)) > 240
+    assert gray(generated, (200, 201)) < 80
+    assert gray(generated, (200, 150)) > 240  # 紙は白
+
+
+def test_translucent_wing_gets_an_outline_only_when_asked():
+    # とんぼの羽のように、ほとんど透明な（輝度が白に近い）面は、白に重ねると線が消える。外周を線にするときだけ輪郭が出る
+    im = blank()
+    ImageDraw.Draw(im).rectangle((100, 100, 300, 200), fill=(255, 255, 255, 60))
+    plain = build_lineart.make_lineart(im)
+    edged = build_lineart.make_lineart(im, outline_edge=True)
+    assert gray(plain, (200, 101)) > 240
+    assert gray(edged, (200, 101)) < 40  # 外周は黒
+    assert gray(edged, (200, 150)) > 240  # 内側は白のまま
+    assert edged.getpixel((10, 10))[3] == 0
+
+
+def test_build_uses_the_outline_for_the_ids_that_need_it(tmp_path):
+    img = make_img_dir(tmp_path, ["wing", "plain"])
+    for name in ("wing", "plain"):
+        im = blank()
+        ImageDraw.Draw(im).rectangle((100, 100, 300, 300), fill=(255, 255, 255, 60))
+        im.save(img / f"{name}.webp", format="WEBP", lossless=True)
+    out = tmp_path / "line"
+    build_lineart.build(img, out, ["wing", "plain"], edge_ids=("wing",))
+    assert gray(Image.open(out / "wing.webp").convert("RGBA"), (200, 101)) < 80
+    assert gray(Image.open(out / "plain.webp").convert("RGBA"), (200, 101)) > 240
+
+
+def test_default_ids_cover_the_items_made_from_existing_pictures():
+    # 21 種類のうち、既存の絵から作る 18 種類。残りの 3 種類（bread・strawberry・spaghetti）は forge で生成した線画
+    assert len(build_lineart.AUTO_IDS) == 18
+    assert not {"bread", "strawberry", "spaghetti"} & set(build_lineart.AUTO_IDS)
+    assert {"dragonfly", "butterfly"} <= set(build_lineart.AUTO_IDS)
+    assert set(build_lineart.EDGE_IDS) <= set(build_lineart.AUTO_IDS)

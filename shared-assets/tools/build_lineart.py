@@ -9,8 +9,9 @@
   3. 幅 THICK_WIDTH より太い暗い面（牛の模様・足もとのしみなど）は、縁 RIM_WIDTH だけ残して中を白にする
   4. 元の絵のアルファ（透明な外側）は、そのまま引き継ぐ
 
-自動で作れない 5 種類（dragonfly・bread・strawberry・butterfly・spaghetti）は対象外。
-forge で新しく生成し、build_images.py --lines で line/ に書き出す。
+対象は 18 種類。bread・strawberry・spaghetti は forge で生成した線画なので対象外（build_images.py --lines で line/ に書き出す）。
+dragonfly は羽が透明で輝度では線が取れないため、外周（アルファの縁）を線にする。
+
 line/ にある対象外のファイルは消さない。
 
 絵が 1 つでも無い・大きさが違うときは、何も書かずに止まる。
@@ -28,6 +29,9 @@ QUALITY = 90
 
 DARK = 45  # 輝度がこれ以下は黒
 LIGHT = 80  # 輝度がこれ以上は白
+# forge で生成した線画用。線が薄い灰色で、紙が輝度 220 台のため、しきい値が高い
+GEN_DARK = 100
+GEN_LIGHT = 190
 THICK_WIDTH = 11  # これより太い暗い面（牛の模様・足もとのしみ）は、縁だけ残す
 RIM_WIDTH = 5  # 太い面の縁として残す幅
 
@@ -48,7 +52,13 @@ AUTO_IDS = (
     "corn",
     "apple",
     "banana",
+    "butterfly",
+    "dragonfly",
 )
+# 輝度では線が取れない（羽が透明で、白に重ねると消える）ので、外周を線にする絵
+EDGE_IDS = ("dragonfly",)
+EDGE_ALPHA = 8  # アルファがこれより大きい画素を「絵がある」とする
+EDGE_WIDTH = 7  # 外周の線の太さ（MinFilter の大きさ。約 3px）
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_IN = ROOT / "shared-assets" / "chiiku" / "img"
@@ -59,21 +69,23 @@ class BuildError(Exception):
     """線画を作れない入力（絵が無い・大きさが違う）。"""
 
 
-def _tone_table() -> list[int]:
-    span = LIGHT - DARK
-    return [0 if v <= DARK else 255 if v >= LIGHT else round((v - DARK) * 255 / span) for v in range(256)]
+def _tone_table(dark: int, light: int) -> list[int]:
+    span = light - dark
+    return [0 if v <= dark else 255 if v >= light else round((v - dark) * 255 / span) for v in range(256)]
 
 
 def _odd(width: int) -> int:
     return width if width % 2 else width + 1
 
 
-def make_lineart(im: Image.Image) -> Image.Image:
+def make_lineart(
+    im: Image.Image, outline_edge: bool = False, dark: int = DARK, light: int = LIGHT
+) -> Image.Image:
     rgba = im.convert("RGBA")
     alpha = rgba.getchannel("A")
     white = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
     white.alpha_composite(rgba)
-    tone = white.convert("L").point(_tone_table())
+    tone = white.convert("L").point(_tone_table(dark, light))
 
     # 幅 THICK_WIDTH より太い暗い面を見つける（縮めてから広げ直す）
     dark = tone.point(lambda v: 255 if v < 128 else 0)
@@ -83,11 +95,21 @@ def make_lineart(im: Image.Image) -> Image.Image:
     inner = thick.filter(ImageFilter.MinFilter(_odd(RIM_WIDTH * 2)))
     tone = ImageChops.lighter(tone, inner)
 
+    if outline_edge:
+        # 絵のある範囲（アルファ）の外周を線にする
+        shape = alpha.point(lambda v: 255 if v > EDGE_ALPHA else 0)
+        edge = ImageChops.subtract(shape, shape.filter(ImageFilter.MinFilter(EDGE_WIDTH)))
+        tone = ImageChops.darker(tone, ImageChops.invert(edge))
     out = Image.merge("RGBA", (tone, tone, tone, alpha))
     return out
 
 
-def build(in_dir: Path, out_dir: Path, ids: list[str] | tuple[str, ...] = AUTO_IDS) -> list[Path]:
+def build(
+    in_dir: Path,
+    out_dir: Path,
+    ids: list[str] | tuple[str, ...] = AUTO_IDS,
+    edge_ids: tuple[str, ...] = EDGE_IDS,
+) -> list[Path]:
     """in_dir/<id>.webp から out_dir/<id>.webp を作る。何も書く前に、全部の絵を検査する。"""
     in_dir, out_dir = Path(in_dir), Path(out_dir)
     sources: dict[str, Path] = {}
@@ -110,7 +132,7 @@ def build(in_dir: Path, out_dir: Path, ids: list[str] | tuple[str, ...] = AUTO_I
     for item_id, src in sources.items():
         dest = out_dir / f"{item_id}.webp"
         with Image.open(src) as im:
-            make_lineart(im).save(dest, format="WEBP", quality=QUALITY)
+            make_lineart(im, outline_edge=item_id in edge_ids).save(dest, format="WEBP", quality=QUALITY)
         written.append(dest)
     return written
 

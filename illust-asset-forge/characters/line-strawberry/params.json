@@ -1,0 +1,50 @@
+{
+  "cutouts": {
+    "object": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [],
+      "matte_sha256": {
+        "object.png": "0276ebb89f8918ee7b2c86fb601cf5f98b1e0be4664fee8e2785960f65fad1b9"
+      },
+      "outputs": [
+        {
+          "box": [
+            158,
+            136,
+            880,
+            858
+          ],
+          "suffix": "",
+          "width": 512
+        }
+      ],
+      "source_sha256": {
+        "object.png": "4505bcc0d3a7e912446d04d359c6d41fc7da3ec3e6abd153b7a0c33891ab5029"
+      }
+    }
+  },
+  "object.png": {
+    "character": "line-strawberry",
+    "commit": "3075da8+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1024,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "color, colorful, gradient, shading, tiny details, hatching, screentone, grey fill, monochrome fill, lowres, bad anatomy, text, error, cropped, worst quality, low quality, signature, watermark, blurry, 3d, realistic, shadow, background, border, frame, human, multiple views, out of frame, many seeds, multiple strawberries, plate, leaves on the ground",
+    "num_inference_steps": 28,
+    "overrides": {},
+    "prompt": "strawberry, food focus, single strawberry, heart shape, green leafy cap on top, a few seeds as small ovals, no humans, solo, centered, full body, simple background, white background, coloring book page, line art, thick uniform black outline, white fill, no shading, no color, simple shapes, for toddlers, masterpiece, absurdres",
+    "run_id": "20261205_101121",
+    "sampler": "Euler a",
+    "seed": 3822251346,
+    "style": "coloring-line",
+    "template": "object",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 1024
+  }
+}

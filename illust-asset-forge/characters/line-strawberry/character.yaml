@@ -1,0 +1,15 @@
+name: ぬりえ いちご
+style: coloring-line
+subject: [strawberry, food focus]
+appearance: [single strawberry, heart shape, green leafy cap on top, a few seeds as small ovals]
+outfit: []
+items: []
+negative: [many seeds, multiple strawberries, plate, leaves on the ground]
+default_expression: normal
+expressions:
+  normal: []
+cutouts:
+  object:
+    background: matte
+    outputs:
+      - {suffix: "", box: [158, 136, 880, 858], width: 512}
