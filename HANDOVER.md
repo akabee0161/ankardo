@@ -5,15 +5,15 @@
 工程:
 1. 共通素材を作る（forge のコピー・21 種類の絵・声・鳴き声・copy-assets.sh）（完了）
 2. なまえタッチを作って公開する（完了）
-3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match・peekaboo は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
-段階: 実装（8 本中 6 本）
+3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match・peekaboo・moji-trace は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
+段階: 実装（8 本中 7 本）
 次にやること:
-- 7 本目 `moji-trace`（もじなぞり）の小さな計画は書いた（ブランチ `docs/moji-trace-plan`）。依頼者が承認済み（計画の 8 点。聞き直さない）。Task 1（声。字の読み方を試聴で選ぶ）から、別のセッションで実装する。そのあと 8 本目（うごくおえかき）
-- ひな形を次に直すときに、ISSUES.md の 5〜12 をまとめて入れる
+- 8 本目 `draw-and-move`（うごくおえかき・ぬりえ。一番大きい。線画 21 種類と場面の絵を新しく作る。Phaser を使うかはそのとき決める）の小さな計画を書く
+- ひな形を次に直すときに、ISSUES.md の 5〜15 をまとめて入れる
 
 ## 知育ゲームの覚え書き
 
-- 7 本目の計画は、ブランチ `docs/moji-trace-plan` の docs/superpowers/plans/2026-12-04-moji-trace.md（PR なし・main に未マージ）。なぞる字は `kana` の最初の 1 字で 16 種類（濁音・半濁音を含む）。筆順データは KanjiVG（CC BY-SA 3.0）を折れ線にしたもので、使わないゲームに配らないよう、共通素材に入れず moji-trace のリポジトリだけに置く
+- 7 本目の計画は、ブランチ `docs/moji-trace-plan` の docs/superpowers/plans/2026-12-04-moji-trace.md（PR なし・main に未マージ）。実装・公開済み（リポジトリ moji-trace。声は PR #55、カタログは PR #56）。書き始めの丸は半径 6.5（依頼者が見本から選んだ）。なぞる字は `kana` の最初の 1 字で 16 種類（濁音・半濁音を含む）。筆順データは KanjiVG（CC BY-SA 3.0）を折れ線にしたもので、使わないゲームに配らないよう、共通素材に入れず moji-trace のリポジトリだけに置く
 
 - 6 本目の計画は、ブランチ `docs/peekaboo-plan` の docs/superpowers/plans/2026-12-03-peekaboo.md（PR なし・main に未マージ）。自由遊び（区切り・点なし）。隠れる絵は既存の 21 種類を使い、新しく作るのは隠れる場所の絵 3 つ（`shared-assets/chiiku/place/`）と「ばあ！」の声。実装・公開済み（リポジトリ peekaboo。素材は PR #53、カタログは PR #54）。声は「ばー！」（`phrases.json` の `single.baa`・`contour.baa`。依頼者が「ば」高め・「ー」低めで選んだ）。場所の絵は `build_images.py --places` で書き出す（forge の `characters/place-<id>/`）
 
