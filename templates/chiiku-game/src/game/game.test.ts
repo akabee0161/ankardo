@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type Mock, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AudioPlayer } from '../common/audio';
 import { startGame } from './game';
 
@@ -9,7 +9,7 @@ function fire(el: Element, type: string) {
 describe('startGame', () => {
   let root: HTMLElement;
   let audio: AudioPlayer;
-  let onExit: ReturnType<typeof vi.fn>;
+  let onExit: Mock<() => void>;
 
   beforeEach(() => {
     vi.useFakeTimers();
