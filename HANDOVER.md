@@ -5,15 +5,14 @@
 工程:
 1. 共通素材を作る（forge のコピー・21 種類の絵・声・鳴き声・copy-assets.sh）（完了）
 2. なまえタッチを作って公開する（完了）
-3. ひな形を作り、残りの 8 本を作って公開する ← 今ここ（which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match・peekaboo・moji-trace は公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
-段階: 実装（8 本中 7 本）
+3. ひな形を作り、残りの 8 本を作って公開する（完了。which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match・peekaboo・moji-trace・draw-and-move の 8 本とも、公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
+段階: 完了
 次にやること:
-- 8 本目 `draw-and-move`（うごくおえかき・ぬりえ）の小さな計画は書いた（ブランチ `docs/draw-and-move-plan`）。依頼者の承認を待つ。承認後は Task 1（犬の絵の欠けを直す）から、別のセッションで実装する
-- ひな形を次に直すときに、ISSUES.md の 5〜15 をまとめて入れる
+- ひな形を次に直すときに、ISSUES.md の 5〜17 をまとめて入れる（17 は draw-and-move で足した「？」ボタン 40px の件）。ほかに残っているのは、依頼者が指示したときの作業だけ
 
 ## 知育ゲームの覚え書き
 
-- 8 本目の計画は、ブランチ `docs/draw-and-move-plan` の docs/superpowers/plans/2026-12-05-draw-and-move.md（PR なし・main に未マージ）。Phaser は使わない。線画は既存の絵から自動で作り（16 種類）、弱い 5 種類（とんぼ・パン・いちご・ちょうちょ・スパゲッティ）だけ Modal で生成する。場面は CSS・SVG。犬の絵に欠けがあり（依頼者が発見）、Task 1 で直す。公開中の 7 本は素材をコピーし直すまで欠けたまま
+- 8 本目の計画は、ブランチ `docs/draw-and-move-plan` の docs/superpowers/plans/2026-12-05-draw-and-move.md（PR なし・main に未マージ）。実装・公開済み（リポジトリ draw-and-move。犬の絵の欠け PR #57、声・線画の素材 PR #58、カタログ PR #60）。Phaser は使わない。線画 21 種類のうち、既存の絵から自動で作ったのは 18 種類（build_lineart.py。とんぼは羽が透明なので外周を線にした。ちょうちょは計画より弱くなかったので自動で作った）、生成したのは 3 種類（パン・いちご・スパゲッティ。画風 coloring-line）。生成は 1 回目に私の待ち時間の設定ミスで画像を受け取れず、2 回作った。場面は CSS・SVG。共通部分に足したものは無い。ISSUES.md 16・17 を足した
 
 - 7 本目の計画は、ブランチ `docs/moji-trace-plan` の docs/superpowers/plans/2026-12-04-moji-trace.md（PR なし・main に未マージ）。実装・公開済み（リポジトリ moji-trace。声は PR #55、カタログは PR #56）。書き始めの丸は半径 6.5（依頼者が見本から選んだ）。なぞる字は `kana` の最初の 1 字で 16 種類（濁音・半濁音を含む）。筆順データは KanjiVG（CC BY-SA 3.0）を折れ線にしたもので、使わないゲームに配らないよう、共通素材に入れず moji-trace のリポジトリだけに置く
 
