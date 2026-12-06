@@ -1,13 +1,14 @@
 {
   "slug": "character-tactics",
   "title": "とりでの なかまたち",
-  "description": "4人のなかまを動かして、島のとりでを守るシミュレーションゲーム。",
+  "description": "なかまをひきいて、敵の本拠地へ攻めこむゲーム。なかまは15人まで増えて、早くクリアすると金・銀・銅の評価がもらえる。",
   "playUrl": "/play/character-tactics/",
   "genre": "simulation",
-  "devices": ["pc", "mobile-landscape"],
+  "devices": ["pc", "mobile-portrait"],
   "images": [
     "/screenshots/character-tactics/01.png",
-    "/screenshots/character-tactics/02.png"
+    "/screenshots/character-tactics/02.png",
+    "/screenshots/character-tactics/03.png"
   ],
   "ageRange": "6〜10歳",
   "players": "ひとり用",
