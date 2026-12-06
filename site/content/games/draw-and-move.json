@@ -1,0 +1,17 @@
+{
+  "slug": "draw-and-move",
+  "title": "うごくおえかき・ぬりえ",
+  "description": "指で絵を描いたり、線画に色をぬったりして、できた絵が動き出します。うみでは泳ぎ、そらでは飛び、のはらでははねます。",
+  "playUrl": "/play/draw-and-move/",
+  "genre": "education",
+  "devices": ["pc", "mobile-landscape"],
+  "controls": [
+    "はじめの画面で、おえかきかぬりえを選びます",
+    "指で絵を描いたり、色をぬったりして、チェックのボタンを押すと、絵が動き出します",
+    "左上のボタンを長押しすると、はじめの画面にもどります"
+  ],
+  "images": ["/screenshots/draw-and-move/01.png"],
+  "ageRange": "2歳〜",
+  "players": "ひとり用",
+  "difficulty": "やさしめ"
+}
