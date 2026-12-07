@@ -153,7 +153,7 @@ CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... \
 
 手順（新しいゲームのリポジトリで）:
 
-1. `.claude/skills/new-game/preview.yml`（このリポジトリのひな形。先頭は `# template-version: 1`）を、ゲームの `.github/workflows/preview.yml` にそのまま写す
+1. `.claude/skills/new-game/preview.yml`（このリポジトリのひな形。先頭は `# template-version: 2`）を、ゲームの `.github/workflows/preview.yml` にそのまま写す
 2. `wrangler.toml` の `routes` の前に `preview_urls = true` を足し、末尾に空の `[previews]` を足す（`wrangler preview` が要求する。足さないと `Your Wrangler configuration is missing a previews block` で失敗する）
 3. wrangler を 4.135.0 以上にする（`npm install -D wrangler@^4.135.0`）。Worker Previews は、これより古い wrangler では使えない
 4. ゲームの `CLAUDE.md` に、機能ブランチ → `develop` → `main` の流れを書く

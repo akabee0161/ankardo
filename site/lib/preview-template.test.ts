@@ -21,8 +21,8 @@ const job = workflow.jobs.preview;
 const steps = job.steps;
 
 describe("preview.yml（ひな形）", () => {
-  it("先頭の行がひな形の版（# template-version: 1）である", () => {
-    expect(raw.split("\n")[0]).toBe("# template-version: 1");
+  it("先頭の行がひな形の版（# template-version: 2）である", () => {
+    expect(raw.split("\n")[0]).toBe("# template-version: 2");
   });
 
   it("トリガーは develop への push と手動実行だけである", () => {
