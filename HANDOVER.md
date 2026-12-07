@@ -8,7 +8,7 @@
 3. ひな形を作り、残りの 8 本を作って公開する（完了。which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match・peekaboo・moji-trace・draw-and-move の 8 本とも、公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
 段階: 完了
 次にやること:
-- ひな形の課題（ISSUES.md の旧 5〜17）は直して PR にした（ankardo #61、各ゲームの `chore/template-issues-5-17`。旧 9 の which-one-of-four の `style.css` は which-one-of-four #2）。マージ待ち。マージ後に、依頼者が iOS Safari の実機で「はじめる」のとき音が鳴ることと、切り欠きのある Safari 15 以前で端のカードがはみ出さないこと（旧 9）を確かめる。ほかに残っているのは、依頼者が指示したときの作業だけ
+- ひな形の課題（ISSUES.md の旧 5〜17）は直して、ankardo #61 と各ゲームの PR をマージし、8 本とも本番に出した（2026-12-07）。残りは、依頼者が iOS Safari の実機で「はじめる」のとき音が鳴ることと、切り欠きのある Safari 15 以前で which-one-of-four の端のカードがはみ出さないこと（旧 9）を確かめること。ほかに残っているのは、依頼者が指示したときの作業だけ
 
 ## 知育ゲームの覚え書き
 
