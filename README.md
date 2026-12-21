@@ -1,15 +1,52 @@
 # Ankardo
 
-子供向けインディーゲームカタログサイト。ドメイン `ankardo.com` を Cloudflare(Terraform + Wrangler)上に公開する。
+[English](README.en.md)
 
-設計の背景・経緯は `docs/superpowers/specs/2026-08-12-ankardo-infra-design.md` 参照(このドキュメント運用ルールについては下記「ドキュメント運用ルール」を参照)。
+子供向けゲームサイト [ankardo.com](https://ankardo.com) の本体のリポジトリです。サイト（ゲームのカタログ）と、Cloudflare の設定、複数のゲームで使う共通素材を置いています。
+
+ゲームは 1 本ずつ別のリポジトリで作り、`ankardo.com/play/<リポジトリ名>/` で公開しています。
+
+## ゲーム
+
+| ゲーム | 内容 | 対象年齢 | リポジトリ |
+|---|---|---|---|
+| [とりでの なかまたち](https://ankardo.com/games/character-tactics/) | 仲間を率いて敵の本拠地へ攻め込む、リアルタイムの侵攻シミュレーション | 6〜10歳 | [character-tactics](https://github.com/akabee0161/character-tactics) |
+| [しょうぎ どうじょう](https://ankardo.com/games/shogi-vs-cpu/) | コンピュータと対戦する本将棋。強さは 3 段階 | 8歳〜 | [shogi-vs-cpu](https://github.com/akabee0161/shogi-vs-cpu) |
+| [Dragon Shooter](https://ankardo.com/games/dragon-shooter/) | ドラゴンを撃ち落とす全 5 ステージのシューティング | 8歳〜 | [dragon-shooter](https://github.com/akabee0161/dragon-shooter) |
+| [Sea Defence](https://ankardo.com/games/sea-defence/) | タコと珊瑚を置いて、サメから卵を守るタワーディフェンス | 5〜8歳 | [sea-defence](https://github.com/akabee0161/sea-defence) |
+| [Space Runner](https://ankardo.com/games/rungame-sample/) | 宇宙が舞台のエンドレスランナー | 5〜8歳 | [rungame-sample](https://github.com/akabee0161/rungame-sample) |
+
+### 幼児向けの知育ゲーム
+
+| ゲーム | 内容 | 対象年齢 | リポジトリ |
+|---|---|---|---|
+| [なまえタッチ](https://ankardo.com/games/name-touch/) | 絵をタッチすると、名前を読み上げる | 2歳〜 | [name-touch](https://github.com/akabee0161/name-touch) |
+| [どれかな？](https://ankardo.com/games/which-one-of-two/) | 声で聞かれた絵を、2 つの中から選ぶ | 2歳〜 | [which-one-of-two](https://github.com/akabee0161/which-one-of-two) |
+| [どれかな？（4つ）](https://ankardo.com/games/which-one-of-four/) | 声で聞かれた絵を、4 つの中から選ぶ | 3歳〜 | [which-one-of-four](https://github.com/akabee0161/which-one-of-four) |
+| [なきごえあて](https://ankardo.com/games/animal-voice-quiz/) | 鳴き声を聞いて、鳴いた動物を選ぶ | 3歳〜 | [animal-voice-quiz](https://github.com/akabee0161/animal-voice-quiz) |
+| [なかまさがし](https://ankardo.com/games/nakama-match/) | お手本の絵と同じ仲間を選ぶ | 3歳〜 | [nakama-match](https://github.com/akabee0161/nakama-match) |
+| [もじとえ](https://ankardo.com/games/word-picture-match/) | 絵とひらがなの名前を結び付ける | 4歳〜 | [word-picture-match](https://github.com/akabee0161/word-picture-match) |
+| [いないいないばあ](https://ankardo.com/games/peekaboo/) | 隠れている絵をタッチすると、「ばー！」と出てくる | 2歳〜 | [peekaboo](https://github.com/akabee0161/peekaboo) |
+| [もじなぞり](https://ankardo.com/games/moji-trace/) | ひらがなを、書き順どおりに指でなぞる | 4歳〜 | [moji-trace](https://github.com/akabee0161/moji-trace) |
+| [うごくおえかき・ぬりえ](https://ankardo.com/games/draw-and-move/) | 描いた絵や色をぬった絵が動き出す | 2歳〜 | [draw-and-move](https://github.com/akabee0161/draw-and-move) |
+
+## ゲーム作りの道具
+
+| リポジトリ | 内容 |
+|---|---|
+| [pixel-asset-forge](https://github.com/akabee0161/pixel-asset-forge) | ドット絵を、文字のグリッド（1 文字 = 1 ピクセル）から生成する |
+| [illust-asset-forge](https://github.com/akabee0161/illust-asset-forge) | キャラクターなどのイラストを、画像生成 AI で生成する |
+| [mml-fm-audio](https://github.com/akabee0161/mml-fm-audio) | ブラウザで鳴る FM 音源と、楽曲（MML）の再生ライブラリ |
 
 ## 構成
 
-モノレポ構成。
+モノレポ構成。ドメイン `ankardo.com` を Cloudflare(Terraform + Wrangler)上に公開する。
+
+設計の背景・経緯は `docs/superpowers/specs/2026-08-12-ankardo-infra-design.md` 参照(このドキュメント運用ルールについては下記「ドキュメント運用ルール」を参照)。
 
 ```text
 ankardo/
+├── README.en.md  # 英語版(サイトの説明とゲーム・道具の一覧だけ)
 ├── infra/     # Terraform (Cloudflareゾーン・DNS・SSL設定)
 ├── site/      # Next.js カタログサイト(静的書き出し、トップ・一覧・個別詳細・このサイトについて)
 ├── illust-asset-forge/  # forge(イラスト生成)のコピー。知育ゲームの共通の絵をここで作る
