@@ -1,16 +1,14 @@
 # Session Handover
 
 ## 進捗
-作業: 幼児向け知育ゲーム
-工程:
-1. 共通素材を作る（forge のコピー・21 種類の絵・声・鳴き声・copy-assets.sh）（完了）
-2. なまえタッチを作って公開する（完了）
-3. ひな形を作り、残りの 8 本を作って公開する（完了。which-one-of-two・which-one-of-four・animal-voice-quiz・nakama-match・word-picture-match・peekaboo・moji-trace・draw-and-move の 8 本とも、公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`）
+作業: README をポートフォリオの入口にする
 段階: 完了
 次にやること:
-- ひな形の課題（ISSUES.md の旧 5〜17）は直して、ankardo #61 と各ゲームの PR をマージし、8 本とも本番に出した（2026-12-07）。残りは、依頼者が iOS Safari の実機で「はじめる」のとき音が鳴ることと、切り欠きのある Safari 15 以前で which-one-of-four の端のカードがはみ出さないこと（旧 9）を確かめること。ほかに残っているのは、依頼者が指示したときの作業だけ
+- 知育ゲームの実機確認（依頼者）: iOS Safari で「はじめる」のとき音が鳴ること、切り欠きのある Safari 15 以前で which-one-of-four の端のカードがはみ出さないこと
 
 ## 知育ゲームの覚え書き
+
+- なまえタッチと残りの 8 本は、公開・カタログ登録・プレビューまで済み。共通部分は `playCorrect`・`playWrong`・`showRoundEnd`・`createProgressDots`・`ROUND_SIZE`。ひな形の課題（ISSUES.md の旧 5〜17）は直して、ankardo #61 と各ゲームの PR をマージし、8 本とも本番に出した（2026-12-07）
 
 - 8 本目の計画は、ブランチ `docs/draw-and-move-plan` の docs/superpowers/plans/2026-12-05-draw-and-move.md（PR なし・main に未マージ）。実装・公開済み（リポジトリ draw-and-move。犬の絵の欠け PR #57、声・線画の素材 PR #58、カタログ PR #60）。Phaser は使わない。線画 21 種類のうち、既存の絵から自動で作ったのは 18 種類（build_lineart.py。とんぼは羽が透明なので外周を線にした。ちょうちょは計画より弱くなかったので自動で作った）、生成したのは 3 種類（パン・いちご・スパゲッティ。画風 coloring-line）。生成は 1 回目に私の待ち時間の設定ミスで画像を受け取れず、2 回作った。場面は CSS・SVG。共通部分に足したものは無い。ISSUES.md 16・17 を足した
 
