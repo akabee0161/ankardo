@@ -113,6 +113,8 @@ not_found_handling = "404-page"
 /games/<slug> /games/<slug>/ 301
 ```
 
+ゲームを公開したら、`README.md` と `README.en.md` の両方のゲームの一覧に 1 行ずつ足す(知育ゲームは知育ゲームの表へ。題と対象年齢は `site/content/games/<slug>.json` に合わせる)。開発中のゲームは載せない。
+
 ### スクリーンショットの規約
 
 | 項目 | 規約 |
