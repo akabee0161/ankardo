@@ -10,6 +10,7 @@ Each game is developed in its own repository and published at `ankardo.com/play/
 
 | Game | Description | Ages | Repository |
 |---|---|---|---|
+| [オオモノ釣りの旅](https://ankardo.com/games/big-fish-journey/) (Big Fish Journey) | A fishing adventure: travel rivers and seas, catch 91 kinds of fish and land the big ones | 5–8 | [big-fish-journey](https://github.com/akabee0161/big-fish-journey) |
 | [とりでの なかまたち](https://ankardo.com/games/character-tactics/) (Friends of the Fortress) | A real-time strategy game: lead your party and storm the enemy base | 6–10 | [character-tactics](https://github.com/akabee0161/character-tactics) |
 | [しょうぎ どうじょう](https://ankardo.com/games/shogi-vs-cpu/) (Shogi Dojo) | Shogi (Japanese chess) against the computer, with three difficulty levels | 8+ | [shogi-vs-cpu](https://github.com/akabee0161/shogi-vs-cpu) |
 | [Dragon Shooter](https://ankardo.com/games/dragon-shooter/) | A shooter where you take down dragons across five stages, each ending with a boss | 8+ | [dragon-shooter](https://github.com/akabee0161/dragon-shooter) |
