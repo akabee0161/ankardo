@@ -1,0 +1,22 @@
+{
+  "slug": "big-fish-journey",
+  "title": "オオモノ釣りの旅",
+  "description": "川や海を旅して、91種の魚とオオモノを釣りあげるゲーム。オオモノを大工さんや船長さんに見せると、橋がなおったり船に乗れたりして、次の場所へ進める。",
+  "playUrl": "/play/big-fish-journey/",
+  "genre": "adventure",
+  "devices": ["pc", "mobile-portrait"],
+  "controls": [
+    "行きたい場所を押すと、そこまで歩きます",
+    "水を押すと、つりざおを投げます",
+    "魚がかかったら、魚が逃げる向きと反対へ指をはじいて引きよせます",
+    "人を押すと、話せます"
+  ],
+  "images": [
+    "/screenshots/big-fish-journey/01.png",
+    "/screenshots/big-fish-journey/02.png",
+    "/screenshots/big-fish-journey/03.png"
+  ],
+  "ageRange": "5〜8歳",
+  "players": "ひとり用",
+  "difficulty": "やさしめ"
+}
