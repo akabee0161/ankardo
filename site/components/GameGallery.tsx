@@ -8,10 +8,12 @@ export function GameGallery({
   genre,
   images,
   title,
+  portrait = false,
 }: {
   genre: GenreKey;
   images?: string[];
   title: string;
+  portrait?: boolean;
 }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const touchStartXRef = useRef<number | null>(null);
@@ -58,16 +60,16 @@ export function GameGallery({
   }
 
   return (
-    <div>
+    <div className={portrait ? "mx-auto max-w-[260px] sm:max-w-none" : undefined}>
       <div
-        className="aspect-video w-full overflow-hidden rounded-lg"
+        className={`${portrait ? "aspect-[9/16]" : "aspect-video"} w-full overflow-hidden rounded-lg`}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
         <img src={images[selectedIndex]} alt={title} className="h-full w-full object-cover" />
       </div>
       {images.length > 1 && (
-        <div className="mt-2 flex gap-2">
+        <div className="mt-2 flex flex-wrap gap-2">
           {images.map((image, index) => (
             <button
               key={image}
@@ -75,7 +77,7 @@ export function GameGallery({
               onClick={() => setSelectedIndex(index)}
               aria-label={`${title} スクリーンショット ${index + 1}`}
               aria-pressed={index === selectedIndex}
-              className={`h-16 w-16 overflow-hidden rounded-md border-2 ${
+              className={`${portrait ? "aspect-[9/16] w-12" : "h-16 w-16"} overflow-hidden rounded-md border-2 ${
                 index === selectedIndex ? "border-neutral-900" : "border-transparent opacity-60"
               }`}
             >
