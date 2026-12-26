@@ -11,6 +11,7 @@
 | ゲーム | 内容 | 対象年齢 | リポジトリ |
 |---|---|---|---|
 | [オオモノ釣りの旅](https://ankardo.com/games/big-fish-journey/) | 川や海を旅して、91 種の魚とオオモノを釣り、図鑑を埋める釣りゲーム | 5〜8歳 | [big-fish-journey](https://github.com/akabee0161/big-fish-journey) |
+| [めざせ オオモノ](https://ankardo.com/games/become-big-fish/) | 魚になって泳ぎ、食べて大きくなり、オオモノに変身する 3D アクション | 4〜8歳 | [become-big-fish](https://github.com/akabee0161/become-big-fish) |
 | [とりでの なかまたち](https://ankardo.com/games/character-tactics/) | 仲間を率いて敵の本拠地へ攻め込む、リアルタイムの侵攻シミュレーション | 6〜10歳 | [character-tactics](https://github.com/akabee0161/character-tactics) |
 | [しょうぎ どうじょう](https://ankardo.com/games/shogi-vs-cpu/) | コンピュータと対戦する本将棋。強さは 3 段階 | 8歳〜 | [shogi-vs-cpu](https://github.com/akabee0161/shogi-vs-cpu) |
 | [Dragon Shooter](https://ankardo.com/games/dragon-shooter/) | ドラゴンを撃ち落とす全 5 ステージのシューティング | 8歳〜 | [dragon-shooter](https://github.com/akabee0161/dragon-shooter) |

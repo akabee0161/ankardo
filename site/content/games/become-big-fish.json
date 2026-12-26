@@ -1,0 +1,23 @@
+{
+  "slug": "become-big-fish",
+  "title": "めざせ オオモノ",
+  "description": "魚になって3Dの水の中を泳ぐゲーム。エサを食べて大きくなり、こわい相手から隠れて進むと、最後はオオモノに変身する。コイとマグロの2つのステージから選べる。",
+  "playUrl": "/play/become-big-fish/",
+  "genre": "action",
+  "devices": ["pc", "mobile-portrait"],
+  "controls": [
+    "画面を押したまま指をずらすと、その向きに曲がったり、浮いたり、もぐったりします。指を離すとまっすぐ泳ぎます",
+    "PCでは、矢印キーでも泳げます",
+    "エサを集めると門が開き、くぐると次の場面へ進みます",
+    "水草や小魚の群れに入ると、追ってくる相手から隠れられます"
+  ],
+  "images": [
+    "/screenshots/become-big-fish/01.png",
+    "/screenshots/become-big-fish/02.png",
+    "/screenshots/become-big-fish/03.png",
+    "/screenshots/become-big-fish/04.png"
+  ],
+  "ageRange": "4〜8歳",
+  "players": "ひとり用",
+  "difficulty": "やさしめ"
+}
