@@ -1,7 +1,7 @@
 {
   "slug": "character-tactics",
-  "title": "とりでの なかまたち",
-  "description": "なかまをひきいて、敵の本拠地へ攻めこむゲーム。なかまは15人まで増えて、早くクリアすると金・銀・銅の評価がもらえる。",
+  "title": "ロランと 誓いの 騎士団",
+  "description": "王国をうらぎった騎士団長ガルムを追って、王子ロランが旅をするゲーム。村で話を聞き、なかまを15人まで増やして、敵の本拠地へ攻めこもう。",
   "playUrl": "/play/character-tactics/",
   "genre": "simulation",
   "devices": ["pc", "mobile-portrait"],
