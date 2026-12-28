@@ -1,0 +1,25 @@
+{
+  "slug": "chibi-dragon",
+  "title": "ちびドラゴンの そらのぼり",
+  "description": "ちびドラゴンが火の玉を撃ちながら空をのぼる、縦スクロールのシューティング。木の実を食べて大きくなり、たまごから助けた仲間と一緒に、森から星空まで全5ステージを進む。",
+  "playUrl": "/play/chibi-dragon/",
+  "genre": "shooting",
+  "devices": ["pc", "mobile-portrait"],
+  "controls": [
+    "画面を押したまま指をずらすと、ちびドラゴンが動きます。PCでは、マウスで同じように動かします",
+    "火の玉は自動で出ます",
+    "木の実を集めると大きくなり、火の玉が強くなります",
+    "赤い帯や光る帯が見えたら、そこから離れるとボスの攻撃をよけられます",
+    "助けた仲間は、2匹まで連れて行けます"
+  ],
+  "images": [
+    "/screenshots/chibi-dragon/01.png",
+    "/screenshots/chibi-dragon/02.png",
+    "/screenshots/chibi-dragon/03.png",
+    "/screenshots/chibi-dragon/04.png",
+    "/screenshots/chibi-dragon/05.png"
+  ],
+  "ageRange": "5〜8歳",
+  "players": "ひとり用",
+  "difficulty": "やさしめ"
+}

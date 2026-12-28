@@ -12,6 +12,7 @@ Each game is developed in its own repository and published at `ankardo.com/play/
 |---|---|---|---|
 | [オオモノ釣りの旅](https://ankardo.com/games/big-fish-journey/) (Big Fish Journey) | A fishing adventure: travel rivers and seas, catch 91 kinds of fish and land the big ones | 5–8 | [big-fish-journey](https://github.com/akabee0161/big-fish-journey) |
 | [めざせ オオモノ](https://ankardo.com/games/become-big-fish/) (Become a Big Fish) | A 3D swimming game: eat, grow, hide from bigger fish, and turn into something legendary | 4–8 | [become-big-fish](https://github.com/akabee0161/become-big-fish) |
+| [ちびドラゴンの そらのぼり](https://ankardo.com/games/chibi-dragon/) (Little Dragon Climbs the Sky) | A vertical shooter: grow by eating fruit, rescue flying friends, and climb through five stages | 5–8 | [chibi-dragon](https://github.com/akabee0161/chibi-dragon) |
 | [ロランと 誓いの 騎士団](https://ankardo.com/games/character-tactics/) (Roland and the Knights of the Oath) | A real-time strategy game: lead Prince Roland and his friends through a story and storm the enemy base | 6–10 | [character-tactics](https://github.com/akabee0161/character-tactics) |
 | [しょうぎ どうじょう](https://ankardo.com/games/shogi-vs-cpu/) (Shogi Dojo) | Shogi (Japanese chess) against the computer, with three difficulty levels | 8+ | [shogi-vs-cpu](https://github.com/akabee0161/shogi-vs-cpu) |
 | [Dragon Shooter](https://ankardo.com/games/dragon-shooter/) | A shooter where you take down dragons across five stages, each ending with a boss | 8+ | [dragon-shooter](https://github.com/akabee0161/dragon-shooter) |
