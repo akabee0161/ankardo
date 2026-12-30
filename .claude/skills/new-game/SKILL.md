@@ -259,7 +259,7 @@ forge の main の最新 commit の中身が `<ゲームリポジトリ>/illust-
 
 ## 共通素材を使うなら（知育ゲーム: shared-assets）
 
-幼児向けの知育ゲームは、絵・名前の声・鳴き声を ankardo の `shared-assets/chiiku/` から取る。素材の中身と作り方は README の「共通素材」。ここは、新しいゲームがそれを使うときの手順。
+幼児向けの知育ゲームは、絵・名前の声・鳴き声を ankardo の `shared-assets/chiiku/` から取る。素材の中身と作り方は ankardo の `docs/shared-assets.md`。ここは、新しいゲームがそれを使うときの手順。
 
 ### コピーする
 

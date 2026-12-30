@@ -24,7 +24,7 @@
 - 2 本目の計画は、ブランチ `docs/which-one-of-four-plan` の docs/superpowers/plans/2026-11-28-which-one-of-four.md（PR なし・main に未マージ）
 - slug は、計画・設計書の `which-one-2`・`which-one-4` を `which-one-of-two`・`which-one-of-four` に読み替える（依頼者の判断。「2」が何の数か分からないため）
 - 新しいゲームは `./scripts/copy-template.sh chiiku-game <slug> <題> <フォルダ>` → `./scripts/copy-assets.sh chiiku <フォルダ> [--no-cry]`（手順は `.claude/skills/new-game/SKILL.md` の「知育ゲームをひな形から作る」）。ひな形を直したら `./scripts/check-chiiku-template.sh` を通す
-- 種類は 21（たべもの 5）、種類キーは sea（表示名「みずのいきもの」。金魚を含むため）。設計書・計画の「20 種類」「fish」「うみ」は、この読み替えで読む。経緯は README.md の「共通素材」
+- 種類は 21（たべもの 5）、種類キーは sea（表示名「みずのいきもの」。金魚を含むため）。設計書・計画の「20 種類」「fish」「うみ」は、この読み替えで読む。経緯は docs/shared-assets.md
 - 名前の声は VOICEVOX:ずんだもん。決まり文句（「〇〇は どれ？」）は、試聴で不自然だったアクセントを直してから作る（`voice.py` に足す）。鳴き声を使うゲームは、いぬ（Amada44）・ぶた（Secretlondon）の CC BY-SA のクレジットを画面に出す（CREDITS.md）
 - 持ち越した課題は ISSUES.md（並行実行の対策・YAML の重複キーなど、直さないと決めたもの）。ゲームの `package-lock.json` は、CI と同じ npm（Node 22 の npm 10）で、`node_modules` の無い場所で作り、同じ npm で `npm ci` を試してから出す（name-touch で、npm 11 のロックが 2 回デプロイを止めた）
 
@@ -134,7 +134,7 @@
 次のセッションで読む順。
 
 1. このHANDOVER.md
-2. `README.md` — 現在の仕様・手順の正典
+2. `README.md`・`docs/development.md`・`docs/shared-assets.md` — 現在の仕様・手順の正典
 
 ## Long-term Backlog(ユーザー指示: 当面対応不要。ユーザーが長期バックログについて尋ねた場合のみ話題に出す)
 
