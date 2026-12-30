@@ -210,7 +210,7 @@ forge の main の最新 commit の中身が `<ゲームリポジトリ>/pixel-a
 
 ## イラストを使うなら（illust-asset-forge）
 
-顔グラなどのイラストは illust-asset-forge（以下 forge）で作る。forge をゲームリポジトリの `illust-asset-forge/` へ丸ごとコピーし、ゲームの中で画風・テンプレート・道具を直しながらキャラクターを作る。GPU を使う処理（生成）は、量産は Claude が Modal の T4 で、1 枚ずつ手で試すときは依頼者が Colab で動かす（forge の README 10）。仕組みは「ドット絵を使うなら」と同じ（コピーして自由に直す）。
+顔グラなどのイラストは illust-asset-forge（以下 forge）で作る。forge をゲームリポジトリの `illust-asset-forge/` へ丸ごとコピーし、ゲームの中で画風・テンプレート・道具を直しながらキャラクターを作る。GPU を使う処理（生成）は、Claude が Modal の T4 で動かす（forge の `docs/guide.md` の「2. Modal で作る」）。仕組みは「ドット絵を使うなら」と同じ（コピーして自由に直す）。
 
 ### コピーする
 
@@ -222,16 +222,10 @@ forge の main の最新 commit の中身が `<ゲームリポジトリ>/illust-
 
 ### コピーした後にゲーム側で行うこと
 
-1. `illust-asset-forge/notebooks/run.ipynb` の準備のセルの 4 つの変数を、ゲームの値に書き換える
-   - `REPO_URL`: ゲームのリポジトリの URL
-   - `REPO_BRANCH`: `develop`（機能ブランチを `develop` にマージした時点で Colab に届く）
-   - `SUBDIR`: `illust-asset-forge`
-   - `DRIVE_DIR`: `/content/drive/MyDrive/<ゲームのリポジトリ名>/illust-asset-forge`（forge 本体の置き場と混ざらないように、ゲームごとに分ける）
-2. コピーの `tests/test_notebook.py` の既定値のテストを、1 の値に合わせる。`UPSTREAM.md` の「forge に戻す候補」とは別に、ゲームで直したことを 1 行ずつ書く
-3. コピーの `tests/test_repo_configs.py` のうち、forge 本体の見本だけを前提にしたテスト（`test_sample_characters_are_the_four_generic_ones`・`test_no_game_ids_or_trial_style_names`）と、禁止語の検査（`test_repo_does_not_mention_the_game`。ゲームのリポジトリ名が `REPO_URL` に入ると落ちる）を、このゲームに合わせて直す
-4. コピーの `CLAUDE.md` の「リポジトリにゲーム側の事情…を書かない」を、このゲーム専用であることと、直したら `UPSTREAM.md` に 1 行足すことに書き換える
-5. Python の venv を作り、テストを通す: `uv venv illust-asset-forge/.venv && uv pip install --python illust-asset-forge/.venv/bin/python -e 'illust-asset-forge[dev]' && (cd illust-asset-forge && .venv/bin/pytest)`
-6. 量産は Modal の道（forge の README 10）で作る。Modal には手元のコードをそのまま送るので、push せずに試せる。Modal を使うなら `illust-asset-forge/src/artgen/modal_app.py` の `APP_NAME` をゲームの名前に書き換える（`VOLUME_NAME` は forge 本体と同じままにすると、モデル約 7GB を取り直さずに済む。理由は `UPSTREAM.md` に書く）。生成の前に、枚数と見込みの金額を依頼者に伝える。1 枚ずつ手で試すときは依頼者が Colab で動かす。Colab は `develop` を取るので、設定の変更は `develop` にマージするまで Colab に届かない
+1. コピーの `tests/test_repo_configs.py` のうち、forge 本体の見本だけを前提にしたテスト（`test_sample_characters_are_the_four_generic_ones`・`test_no_game_ids_or_trial_style_names`）と、禁止語の検査（`test_repo_does_not_mention_the_game`。コピーの中にゲームのリポジトリ名を書くと落ちる）を、このゲームに合わせて直す。`UPSTREAM.md` の「forge に戻す候補」とは別に、ゲームで直したことを 1 行ずつ書く
+2. コピーの `CLAUDE.md` の「リポジトリにゲーム側の事情…を書かない」を、このゲーム専用であることと、直したら `UPSTREAM.md` に 1 行足すことに書き換える
+3. Python の venv を作り、テストを通す: `uv venv illust-asset-forge/.venv && uv pip install --python illust-asset-forge/.venv/bin/python -e 'illust-asset-forge[dev]' && (cd illust-asset-forge && .venv/bin/pytest)`
+4. 絵は Modal の道（forge の `docs/guide.md` の「2. Modal で作る」）で作る。Modal には手元のコードをそのまま送るので、push せずに試せる。Modal を使うなら `illust-asset-forge/src/artgen/modal_app.py` の `APP_NAME` をゲームの名前に書き換える（`VOLUME_NAME` は forge 本体と同じままにすると、モデル約 7GB を取り直さずに済む。理由は `UPSTREAM.md` に書く）。生成の前に、枚数と見込みの金額を依頼者に伝える。
 
 ### forge とゲーム側のコピーの関係
 
@@ -247,6 +241,7 @@ forge の main の最新 commit の中身が `<ゲームリポジトリ>/illust-
 
 1. GitHub に空のリポジトリを作って clone する（**README を付けない**。`.git` 以外のファイルがあると、スクリプトは何も書かずに止まる）。空のリポジトリには `main` が無く、最初の PR の向き先にできないので、先に空コミットで `main` を作る: `git commit --allow-empty -m "chore: 初期化"` → `git branch -M main`（初期ブランチ名が `master` の環境でも、push できるように）→ `git push -u origin main`。そのあと `git switch -c feat/<作業名>` で作業ブランチを切る（空コミットなので、`.git` 以外が無い状態は保たれる）
 2. `./scripts/copy-template.sh chiiku-game <slug> <題> <ゲームのフォルダ>` で写す。slug は `^[a-z0-9]+(-[a-z0-9]+)*$` で 42 文字以内（プレビューのホスト名 `develop-ankardo-game-<slug>` を 63 文字以内にするため）。題に `<`・`&`・`'`・`"`・`\`・改行は使えない。`.github/workflows/preview.yml` も、正本の `.claude/skills/new-game/preview.yml` から一緒に写る。写した元の commit は `<ゲーム>/template.md`
+   - 写した `README.md`・`README.en.md`・`docs/development.md` の【】の所を埋める（何をするゲームか、対象年齢、遊び方、英語の題）。対象年齢は `site/content/games/<slug>.json` に合わせる。【】を残したまま公開しない
 3. `./scripts/copy-assets.sh chiiku <ゲームのフォルダ> [--no-cry]`（鳴き声を使うかで決める。下の「共通素材を使うなら」）
 4. `package-lock.json` はひな形のものをそのまま使う。依存を足したときだけ、npm 10 で（`node_modules` の無い場所で `npx npm@10 install --package-lock-only`）作り直し、`npx npm@10 ci` が通ることと、全パッケージに `integrity` があることを確かめる
 5. 最初の PR は `main` 向け → 本番の deploy の成功を待つ → `develop` を作る（上の「確認用のプレビュー」の手順 5・6 と同じ）
