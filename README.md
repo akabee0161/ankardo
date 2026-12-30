@@ -26,7 +26,6 @@
 | [しょうぎ どうじょう](https://ankardo.com/games/shogi-vs-cpu/) | コンピュータと対戦する本将棋。強さを選べる | 8歳〜 | [shogi-vs-cpu](https://github.com/akabee0161/shogi-vs-cpu) |
 | [Dragon Shooter](https://ankardo.com/games/dragon-shooter/) | ドラゴンを撃ち落とすシューティング | 8歳〜 | [dragon-shooter](https://github.com/akabee0161/dragon-shooter) |
 | [Sea Defence](https://ankardo.com/games/sea-defence/) | サメから卵を守るタワーディフェンス。カジキになって、卵から生まれる仲間たちと戦う | 5〜8歳 | [sea-defence](https://github.com/akabee0161/sea-defence) |
-| [Space Runner](https://ankardo.com/games/rungame-sample/) | 宇宙が舞台のエンドレスランナー | 5〜8歳 | [rungame-sample](https://github.com/akabee0161/rungame-sample) |
 
 ### 幼児向けの知育ゲーム
 

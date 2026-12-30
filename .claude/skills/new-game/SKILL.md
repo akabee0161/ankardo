@@ -7,7 +7,7 @@ description: ankardoのサブリソースとして新しいゲームリポジト
 
 ankardoのゲームは各ゲームごとに独立したリポジトリで開発し、Wranglerで `ankardo.com/play/<slug>/*` に自己完結デプロイする(設計の背景は `docs/superpowers/specs/2026-08-12-ankardo-infra-design.md` 参照)。Terraform state やCloudflare provider権限を共有する必要はない。
 
-実例: `rungame-sample`(Phaser 3 + Vite製ゲーム)。このリポジトリの `wrangler.toml` / `.github/workflows/deploy.yml` をテンプレートとして参照してよい。
+実例: `sea-defence`(Vite製ゲーム)。このリポジトリの `wrangler.toml` / `.github/workflows/deploy.yml` をテンプレートとして参照してよい。
 
 ## 前提
 
@@ -18,7 +18,7 @@ ankardoのゲームは各ゲームごとに独立したリポジトリで開発�
 
 ### 1. slugを決める
 
-`<slug>` にはゲームリポジトリの名前をそのまま使う。プレフィックス(`ankardo-game-`等)は付けない。例: リポジトリ `rungame-sample` → slug `rungame-sample`。
+`<slug>` にはゲームリポジトリの名前をそのまま使う。プレフィックス(`ankardo-game-`等)は付けない。例: リポジトリ `sea-defence` → slug `sea-defence`。
 
 ### 2. ゲームリポジトリ側: ビルドのベースパスとディレクトリ構造をankardoの配信パスに合わせる
 
@@ -105,7 +105,7 @@ not_found_handling = "404-page"
 | `images` | スクリーンショットのパスの配列(下記「スクリーンショットの規約」参照) |
 | `featured` | `true` にするとトップページのピックアップに表示される |
 
-既存の `site/content/games/rungame-sample.json` も参考にできる。
+既存の `site/content/games/sea-defence.json` も参考にできる。
 
 あわせて `site/public/_redirects` に次の1行を足す(末尾スラッシュなしの詳細ページ URL を正規の URL へ 301 で転送するため。足し忘れると `site/lib/redirects.test.ts` が失敗する)。
 
@@ -127,7 +127,7 @@ not_found_handling = "404-page"
 | 解像度 | 横向きは 1280×720、縦向きは 720×1280 を基本 |
 | ファイルサイズ | 1枚あたり300KB以内が目安。`next.config.js` で `images: { unoptimized: true }` を指定しており画像最適化は動作しないため、超える場合は色数を 256 にまとめた PNG にする(`site/lib/screenshots.test.ts` は PNG だけを読む) |
 
-ゲームの論理解像度が16:9の場合(例: `rungame-sample` は720×405)、ブラウザのウィンドウ比率が16:9でないと描画領域の周囲に余白が入る。描画領域だけを切り出すか、ウィンドウを16:9に合わせて撮影する。縦向きのゲームは、ウィンドウを9:16(例: 360×640 を2倍の解像度)に合わせ、左右に余白を入れずに撮影する。
+ゲームの論理解像度が16:9の場合(例: `character-tactics` は960×540)、ブラウザのウィンドウ比率が16:9でないと描画領域の周囲に余白が入る。描画領域だけを切り出すか、ウィンドウを16:9に合わせて撮影する。縦向きのゲームは、ウィンドウを9:16(例: 360×640 を2倍の解像度)に合わせ、左右に余白を入れずに撮影する。
 
 `site/lib/games.ts` がこのディレクトリを自動的に拾うため、コード変更は不要。ただし必須フィールドが欠落・`genre` が不正な値の場合は `next build` 時にエラーで失敗する。
 

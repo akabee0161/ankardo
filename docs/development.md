@@ -31,7 +31,7 @@ ankardo/
 
 ### ゲームリポジトリの命名規則
 
-`<slug>` にはゲームリポジトリの名前をそのまま使う(例: リポジトリ `rungame-sample` → `ankardo.com/play/rungame-sample/*`、`site/content/games/rungame-sample.json`)。プレフィックス(`ankardo-game-`等)は付けない。新しいゲームリポジトリを立ち上げる手順は `.claude/skills/new-game/SKILL.md` 参照。
+`<slug>` にはゲームリポジトリの名前をそのまま使う(例: リポジトリ `sea-defence` → `ankardo.com/play/sea-defence/*`、`site/content/games/sea-defence.json`)。プレフィックス(`ankardo-game-`等)は付けない。新しいゲームリポジトリを立ち上げる手順は `.claude/skills/new-game/SKILL.md` 参照。
 
 ### ルーティング
 
