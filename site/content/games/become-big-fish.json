@@ -1,7 +1,7 @@
 {
   "slug": "become-big-fish",
   "title": "めざせ オオモノ",
-  "description": "魚になって3Dの水の中を泳ぐゲーム。エサを食べて大きくなり、こわい相手から隠れて進むと、最後はオオモノに変身する。コイとマグロの2つのステージから選べる。",
+  "description": "魚になって3Dの水の中を泳ぐゲーム。エサを食べて大きくなり、こわい相手から隠れて進むと、最後はオオモノに変身する。コイ・マグロ・サメのステージから選べる。",
   "playUrl": "/play/become-big-fish/",
   "genre": "action",
   "devices": ["pc", "mobile-portrait"],
