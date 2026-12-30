@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - 作業場所は `/home/ubuntu/workspace/ankardo-top`（ブランチ `feat/top-redesign`）。コマンドは `site/` で実行する。初回に `npm ci`
-- **Task 1 の前に、PR #72（Space Runner の削除）が `main` に入っていることを確かめ、`origin/main` を取り込む。** 入っていなければ止めて依頼者に伝える
+- PR #72（Space Runner の削除）は取り込み済み
 - 依存パッケージを足さない
 - カルーセルの順番: `chibi-dragon` → `sea-defence` → `big-fish-journey` → `character-tactics`
 - 動画: `site/public/videos/<slug>.mp4`（1 本 600KB まで）と `<slug>.jpg`。4 本とも配置済み・未コミット
@@ -150,6 +150,8 @@ it.each([...TOP_GAME_SLUGS])("%s の動画と静止画があり、動画は 600K
 | 再生を拒否されてもカードは残る | `play` が reject する | 未処理のエラーが無く、リンクが 4 つ |
 | 戻ってきたら再生し直す | 全部止めてから `window` に `pageshow` を送る | 1 枚目だけ |
 | カードは詳しいページへのリンク | — | `href` が `/games/chibi-dragon/`、`video` は `muted`・`loop`・`playsInline`・`preload="none"`・`disableRemotePlayback`・静止画つき |
+| 700px 以上では 2 本目から始まる | 幅 1280 で描画 | カルーセルの `scrollLeft` がカード 1 枚分＋間隔、2 枚目だけ再生 |
+| 700px 未満では 1 本目から始まる | 幅 390 で描画 | `scrollLeft` が 0、1 枚目だけ再生 |
 | 端では、送れない側のボタンを出さない | 左端で描画 | 「次へ」はあり「前へ」は無い |
 
 - [ ] **Step 2:** `npx vitest run lib/top-games.test.ts components/GameCarousel.test.tsx` → FAIL
@@ -157,6 +159,7 @@ it.each([...TOP_GAME_SLUGS])("%s の動画と静止画があり、動画は 600K
   - 再生の判断は 1 つの関数にまとめ、`IntersectionObserver`（しきい値 0・0.6）、カルーセルの `scroll`、`resize`、`pageshow`、`matchMedia` の `change` から呼ぶ。6 割以上見えているカードのうち、中心が画面の中央に一番近い 1 本を再生し、ほかは止める
   - `muted` は React が HTML に書き出さないため、ref で `video.muted = true` も入れる
   - カードの幅 `min(76vw, 320px)`、間隔 14px、`scroll-snap-align: center`、左右の余白 `max(16px, 50vw - カードの幅の半分)`。画面の外へはみ出さない
+  - 700px 以上では、最初の表示の前（`useLayoutEffect`）に `scrollLeft` をカード 1 枚分＋間隔にして、2 本目を中央にする。滑らかに送らない。ブラウザの「戻る」でも同じ位置から始まってよい
   - ボタンは 700px 以上だけ。`aria-label` は「前へ」「次へ」。送りはカルーセルの `scrollBy`（`scrollIntoView` はページごと動くので使わない）。動きを減らす設定では滑らかに送らない
   - カルーセルは `tabIndex={0}`・`aria-label="おすすめのゲーム"`。左右キーで 1 枚ずつ送る
 - [ ] **Step 4:** 同じコマンド → PASS
@@ -241,7 +244,7 @@ it("題 → プレイする → 画像 → 説明 の順に並ぶ", async () => 
 
 ### Task 6: ビルドした画面で確かめる
 
-- [ ] **Step 1:** `out/` をローカルで配り、既にあるヘッドレスブラウザで、幅 390px と 1280px のトップ・幼児向け・一覧・詳しいページ（`chibi-dragon` と `name-touch`）を開く。確かめること: 横のはみ出しが無い／カルーセルを 4 枚送ると、毎回 1 本だけ再生される／最初に読み込む mp4 は 1 本だけ／390×844 で「プレイする」がスクロールせずに見える／全リンクが 404 にならない／コンソールにエラーが無い
+- [ ] **Step 1:** `out/` をローカルで配り、既にあるヘッドレスブラウザで、幅 390px と 1280px のトップ・幼児向け・一覧・詳しいページ（`chibi-dragon` と `name-touch`）を開く。確かめること: 横のはみ出しが無い／1280px では 2 本目、390px では 1 本目が中央で始まる／4 本とも中央へ送ると、毎回その 1 本だけが再生される／最初に読み込む mp4 は 1 本だけ／390×844 で「プレイする」がスクロールせずに見える／全リンクが 404 にならない／コンソールにエラーが無い
 - [ ] **Step 2:** 見つけた問題を直し、`npm test` と `npm run build` をもう一度通す
 - [ ] **Step 3:** 撮った画面を Artifact のページにまとめ、依頼者に見せる。実機（iPhone・Android）の自動再生の確認は公開後に頼む
 - [ ] **Step 4:** `HANDOVER.md` の `## 進捗` を今の状態に直してコミットする
