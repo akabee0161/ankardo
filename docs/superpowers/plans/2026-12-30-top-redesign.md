@@ -16,7 +16,7 @@
 - PR #72（Space Runner の削除）は取り込み済み
 - 依存パッケージを足さない
 - カルーセルの順番: `chibi-dragon` → `sea-defence` → `big-fish-journey` → `character-tactics`
-- 動画: `site/public/videos/<slug>.mp4`（1 本 600KB まで）と `<slug>.jpg`。4 本とも配置済み・未コミット
+- 動画: `site/public/videos/<slug>.mp4`（1 本 600KB まで）と `<slug>.jpg`。4 本とも配置・コミット済み
 - トップの本文に「広告・課金・アカウント登録はありません。」を書かない。フッターと「このサイトについて」の同じ文は残す
 - 確かめていない知育の効果を書かない
 - push・PR は依頼者に頼まれたときだけ
@@ -117,7 +117,7 @@ it("選んだジャンルが無い年齢に変えると、すべてに戻る", (
 
 **Files:**
 - Create: `site/lib/top-games.ts`, `site/lib/top-games.test.ts`, `site/components/GameCarousel.tsx`, `site/components/GameCarousel.test.tsx`
-- Add: `site/public/videos/`（配置済みの 8 ファイル）
+- 使う: `site/public/videos/`（コミット済みの 8 ファイル。作り直さない）
 
 **Interfaces:**
 - Produces: `TOP_GAME_SLUGS: readonly string[]`／`getTopGames(): Game[]`（知らない slug は slug 名を含むエラー）／`GameCarousel({ games }: { games: { slug: string; title: string }[] })`
