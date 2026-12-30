@@ -152,6 +152,10 @@ it.each([...TOP_GAME_SLUGS])("%s の動画と静止画があり、動画は 600K
 | カードは詳しいページへのリンク | — | `href` が `/games/chibi-dragon/`、`video` は `muted`・`loop`・`playsInline`・`preload="none"`・`disableRemotePlayback`・静止画つき |
 | 700px 以上では 2 本目から始まる | 幅 1280 で描画 | カルーセルの `scrollLeft` がカード 1 枚分＋間隔、2 枚目だけ再生 |
 | 700px 未満では 1 本目から始まる | 幅 390 で描画 | `scrollLeft` が 0、1 枚目だけ再生 |
+| 中央のカードだけに印が付く | 2 枚目を中央にして `scroll` を送る | 2 枚目のリンクだけ `data-active="true"`。動きを減らす設定・再生を拒否されたときも同じ |
+| マウスで左へ 120px ドラッグすると次へ送る | `pointerType: "mouse"` の down・move・up | `scrollTo` が次のカードの位置で呼ばれ、続く `click` は `defaultPrevented` |
+| 6px 未満の動きはクリックとして扱う | 3px 動かして離し、`click` | `defaultPrevented` でない |
+| 指の操作には手を出さない | `pointerType: "touch"` で同じ動き | `scrollTo` は呼ばれない |
 | 端では、送れない側のボタンを出さない | 左端で描画 | 「次へ」はあり「前へ」は無い |
 
 - [ ] **Step 2:** `npx vitest run lib/top-games.test.ts components/GameCarousel.test.tsx` → FAIL
@@ -160,6 +164,8 @@ it.each([...TOP_GAME_SLUGS])("%s の動画と静止画があり、動画は 600K
   - `muted` は React が HTML に書き出さないため、ref で `video.muted = true` も入れる
   - カードの幅 `min(76vw, 320px)`、間隔 14px、`scroll-snap-align: center`、左右の余白 `max(16px, 50vw - カードの幅の半分)`。画面の外へはみ出さない
   - 700px 以上では、最初の表示の前（`useLayoutEffect`）に `scrollLeft` をカード 1 枚分＋間隔にして、2 本目を中央にする。滑らかに送らない。ブラウザの「戻る」でも同じ位置から始まってよい
+  - 中央のカード（`data-active`）は、見える割合や再生と関係なく、画面の中央に一番近いもの。枠は `box-shadow: 0 0 0 5px #ff7a45, 0 4px 14px #0004`。ほかのカードは `filter: brightness(.55)` と `transform: scale(.9)`。切り替わりは 0.25 秒（動きを減らす設定では無し）。枠が切れないよう、カルーセルの上に 10px、下に 18px の余白を取る
+  - スマホのスライドはブラウザの横スクロールのまま使う。ドラッグは `pointerType === "mouse"` の左ボタンだけ。6px 動いたら開始し、その間は `scroll-snap-type: none`。離したら一番近いカードへ滑らかに送り、止まってから snap を戻す。同じカードに戻る位置でも、50px を超えて動かしていたら、その向きに 1 枚送る。ドラッグの後の `click` は 1 回だけ止める。リンクと画像の標準のドラッグ（`dragstart`）は止める。カーソルは `grab`／`grabbing`
   - ボタンは 700px 以上だけ。`aria-label` は「前へ」「次へ」。送りはカルーセルの `scrollBy`（`scrollIntoView` はページごと動くので使わない）。動きを減らす設定では滑らかに送らない
   - カルーセルは `tabIndex={0}`・`aria-label="おすすめのゲーム"`。左右キーで 1 枚ずつ送る
 - [ ] **Step 4:** 同じコマンド → PASS
@@ -244,7 +250,7 @@ it("題 → プレイする → 画像 → 説明 の順に並ぶ", async () => 
 
 ### Task 6: ビルドした画面で確かめる
 
-- [ ] **Step 1:** `out/` をローカルで配り、ヘッドレスブラウザ（Chromium と Playwright。サイトの依存には足さない）で、幅 390px と 1280px のトップ・幼児向け・一覧・詳しいページ（`chibi-dragon` と `name-touch`）を開く。確かめること: 横のはみ出しが無い／1280px では 2 本目、390px では 1 本目が中央で始まる／4 本とも中央へ送ると、毎回その 1 本だけが再生される／最初に読み込む mp4 は 1 本だけ／390×844 で「プレイする」がスクロールせずに見える／全リンクが 404 にならない／コンソールにエラーが無い
+- [ ] **Step 1:** `out/` をローカルで配り、ヘッドレスブラウザ（Chromium と Playwright。サイトの依存には足さない）で、幅 390px と 1280px のトップ・幼児向け・一覧・詳しいページ（`chibi-dragon` と `name-touch`）を開く。確かめること: 横のはみ出しが無い／1280px では 2 本目、390px では 1 本目が中央で始まる／4 本とも中央へ送ると、毎回その 1 本だけが再生され、枠もそこに付く／1280px でマウスのドラッグ、390px で指のスライドで送れ、縦のスクロールも効く（指は CDP の `Input.dispatchTouchEvent` で送る。`synthesizeScrollGesture` はこの確認では動かなかった）／最初に読み込む mp4 は 1 本だけ／390×844 で「プレイする」がスクロールせずに見える／全リンクが 404 にならない／コンソールにエラーが無い
 - [ ] **Step 2:** 見つけた問題を直し、`npm test` と `npm run build` をもう一度通す
 - [ ] **Step 3:** 撮った画面を Artifact のページにまとめ、依頼者に見せる。実機（iPhone・Android）の自動再生の確認は公開後に頼む
 - [ ] **Step 4:** `HANDOVER.md` の `## 進捗` を今の状態に直してコミットする
