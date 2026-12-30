@@ -26,7 +26,6 @@ As a child, I received a great deal of love and many dreams from grown-ups throu
 | [しょうぎ どうじょう](https://ankardo.com/games/shogi-vs-cpu/) (Shogi Dojo) | Shogi (Japanese chess) against the computer, with selectable difficulty | 8+ | [shogi-vs-cpu](https://github.com/akabee0161/shogi-vs-cpu) |
 | [Dragon Shooter](https://ankardo.com/games/dragon-shooter/) | A shooter where you take down dragons | 8+ | [dragon-shooter](https://github.com/akabee0161/dragon-shooter) |
 | [Sea Defence](https://ankardo.com/games/sea-defence/) | A tower defence game: swim as a swordfish and hatch sea-creature allies to protect the eggs from sharks | 5–8 | [sea-defence](https://github.com/akabee0161/sea-defence) |
-| [Space Runner](https://ankardo.com/games/rungame-sample/) | An endless runner set in space | 5–8 | [rungame-sample](https://github.com/akabee0161/rungame-sample) |
 
 ### Educational games for toddlers and preschoolers
 
