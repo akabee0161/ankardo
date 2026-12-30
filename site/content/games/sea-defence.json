@@ -1,15 +1,22 @@
 {
   "slug": "sea-defence",
   "title": "Sea Defence",
-  "description": "サメから卵を守る海のタワーディフェンス。タコと珊瑚を置いて全5ウェーブを守りきろう。",
+  "description": "カジキになって、サメから卵を守る海のタワーディフェンス。卵から生まれるタコやカニたちと力を合わせて、全6ステージを進む。",
   "playUrl": "/play/sea-defence/",
   "genre": "simulation",
   "devices": ["pc", "mobile-portrait"],
+  "controls": [
+    "海を押すと、カジキがそこまで泳ぎます",
+    "白い丸に近づくと仲間の影が出ます。影を押すと卵を置き、仲間が生まれます",
+    "▶を押すと、サメがやって来ます",
+    "サメを押すと、カジキが突進します"
+  ],
   "images": [
     "/screenshots/sea-defence/01.png",
     "/screenshots/sea-defence/02.png",
     "/screenshots/sea-defence/03.png",
-    "/screenshots/sea-defence/04.png"
+    "/screenshots/sea-defence/04.png",
+    "/screenshots/sea-defence/05.png"
   ],
   "ageRange": "5〜8歳",
   "players": "ひとり用",

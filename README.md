@@ -25,7 +25,7 @@
 | [ロランと 誓いの 騎士団](https://ankardo.com/games/character-tactics/) | 王子ロランと仲間を率いて敵の本拠地へ攻め込む、物語つきのリアルタイム侵攻シミュレーション | 6〜10歳 | [character-tactics](https://github.com/akabee0161/character-tactics) |
 | [しょうぎ どうじょう](https://ankardo.com/games/shogi-vs-cpu/) | コンピュータと対戦する本将棋。強さを選べる | 8歳〜 | [shogi-vs-cpu](https://github.com/akabee0161/shogi-vs-cpu) |
 | [Dragon Shooter](https://ankardo.com/games/dragon-shooter/) | ドラゴンを撃ち落とすシューティング | 8歳〜 | [dragon-shooter](https://github.com/akabee0161/dragon-shooter) |
-| [Sea Defence](https://ankardo.com/games/sea-defence/) | タコと珊瑚を置いて、サメから卵を守るタワーディフェンス | 5〜8歳 | [sea-defence](https://github.com/akabee0161/sea-defence) |
+| [Sea Defence](https://ankardo.com/games/sea-defence/) | サメから卵を守るタワーディフェンス。カジキになって、卵から生まれる仲間たちと戦う | 5〜8歳 | [sea-defence](https://github.com/akabee0161/sea-defence) |
 | [Space Runner](https://ankardo.com/games/rungame-sample/) | 宇宙が舞台のエンドレスランナー | 5〜8歳 | [rungame-sample](https://github.com/akabee0161/rungame-sample) |
 
 ### 幼児向けの知育ゲーム
