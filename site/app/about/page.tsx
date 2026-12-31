@@ -19,6 +19,9 @@ export default function About() {
       <section className="mt-8">
         <h2 className="text-base font-bold text-neutral-900">Ankardo とは</h2>
         <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+          私は子供のころ、ゲームを通して大人たちから多くの愛や夢を受け取りました。私自身も、子供たちにゲームを通して多くのことを与えたいと考えています。子供に愛や夢を届け、親が安心して一人で遊ばせられることを目標に、ゲームを開発しています。
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-neutral-600">
           Ankardo は、小さな子供が安心して遊べるゲームを集めたカタログサイトです。ブラウザですぐに遊べるゲームだけを掲載しています。
         </p>
         <p className="mt-3 text-sm leading-relaxed text-neutral-600">

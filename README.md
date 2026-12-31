@@ -31,15 +31,15 @@
 
 | ゲーム | 内容 | 対象年齢 | リポジトリ |
 |---|---|---|---|
-| [なまえタッチ](https://ankardo.com/games/name-touch/) | 絵をタッチすると、名前を読み上げる | 2歳〜 | [name-touch](https://github.com/akabee0161/name-touch) |
-| [どれかな？](https://ankardo.com/games/which-one-of-two/) | 声で聞かれた絵を選ぶ | 2歳〜 | [which-one-of-two](https://github.com/akabee0161/which-one-of-two) |
-| [どれかな？（4つ）](https://ankardo.com/games/which-one-of-four/) | 声で聞かれた絵を、より多くの中から選ぶ | 3歳〜 | [which-one-of-four](https://github.com/akabee0161/which-one-of-four) |
-| [なきごえあて](https://ankardo.com/games/animal-voice-quiz/) | 鳴き声を聞いて、鳴いた動物を選ぶ | 3歳〜 | [animal-voice-quiz](https://github.com/akabee0161/animal-voice-quiz) |
-| [なかまさがし](https://ankardo.com/games/nakama-match/) | お手本の絵と同じ仲間を選ぶ | 3歳〜 | [nakama-match](https://github.com/akabee0161/nakama-match) |
-| [もじとえ](https://ankardo.com/games/word-picture-match/) | 絵とひらがなの名前を結び付ける | 4歳〜 | [word-picture-match](https://github.com/akabee0161/word-picture-match) |
-| [いないいないばあ](https://ankardo.com/games/peekaboo/) | 隠れている絵をタッチすると、「ばー！」と出てくる | 2歳〜 | [peekaboo](https://github.com/akabee0161/peekaboo) |
-| [もじなぞり](https://ankardo.com/games/moji-trace/) | ひらがなを、書き順どおりに指でなぞる | 4歳〜 | [moji-trace](https://github.com/akabee0161/moji-trace) |
-| [うごくおえかき・ぬりえ](https://ankardo.com/games/draw-and-move/) | 描いた絵や色をぬった絵が動き出す | 2歳〜 | [draw-and-move](https://github.com/akabee0161/draw-and-move) |
+| [なまえタッチ](https://ankardo.com/games/name-touch/) | 絵をタッチすると、名前を読み上げる | 2〜5歳 | [name-touch](https://github.com/akabee0161/name-touch) |
+| [どれかな？](https://ankardo.com/games/which-one-of-two/) | 声で聞かれた絵を選ぶ | 2〜5歳 | [which-one-of-two](https://github.com/akabee0161/which-one-of-two) |
+| [どれかな？（4つ）](https://ankardo.com/games/which-one-of-four/) | 声で聞かれた絵を、より多くの中から選ぶ | 3〜5歳 | [which-one-of-four](https://github.com/akabee0161/which-one-of-four) |
+| [なきごえあて](https://ankardo.com/games/animal-voice-quiz/) | 鳴き声を聞いて、鳴いた動物を選ぶ | 3〜5歳 | [animal-voice-quiz](https://github.com/akabee0161/animal-voice-quiz) |
+| [なかまさがし](https://ankardo.com/games/nakama-match/) | お手本の絵と同じ仲間を選ぶ | 3〜5歳 | [nakama-match](https://github.com/akabee0161/nakama-match) |
+| [もじとえ](https://ankardo.com/games/word-picture-match/) | 絵とひらがなの名前を結び付ける | 4〜5歳 | [word-picture-match](https://github.com/akabee0161/word-picture-match) |
+| [いないいないばあ](https://ankardo.com/games/peekaboo/) | 隠れている絵をタッチすると、「ばー！」と出てくる | 2〜5歳 | [peekaboo](https://github.com/akabee0161/peekaboo) |
+| [もじなぞり](https://ankardo.com/games/moji-trace/) | ひらがなを、書き順どおりに指でなぞる | 4〜5歳 | [moji-trace](https://github.com/akabee0161/moji-trace) |
+| [うごくおえかき・ぬりえ](https://ankardo.com/games/draw-and-move/) | 描いた絵や色をぬった絵が動き出す | 2〜5歳 | [draw-and-move](https://github.com/akabee0161/draw-and-move) |
 
 ## 開発における工夫など
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getAllGames } from "../../lib/games";
-import { GenreFilter } from "../../components/GenreFilter";
+import { GameFilter } from "../../components/GameFilter";
 
 export const metadata: Metadata = {
   title: "ゲーム一覧",
@@ -14,7 +14,7 @@ export default function GamesList() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="mb-6 text-2xl font-bold text-neutral-900">ゲーム一覧</h1>
-      <GenreFilter games={games} />
+      <GameFilter games={games} />
     </main>
   );
 }

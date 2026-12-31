@@ -18,7 +18,7 @@ describe("_redirects", () => {
   const rules = readRules();
 
   it("末尾スラッシュなしの固定ページを 301 でスラッシュ付きへ転送する", () => {
-    for (const page of ["/games", "/about"]) {
+    for (const page of ["/games", "/toddlers", "/about"]) {
       expect(rules).toContainEqual([page, `${page}/`, "301"]);
     }
   });

@@ -11,7 +11,8 @@ export const metadata: Metadata = {
     default: "Ankardo",
     template: "%s | Ankardo",
   },
-  description: "子供向けインディーゲームカタログ Ankardo",
+  description:
+    "Ankardo は、ブラウザですぐに遊べる子供向けの無料ゲームサイトです。年齢とジャンルで、合うゲームを選べます。",
   appleWebApp: {
     title: "Ankardo",
     statusBarStyle: "default",

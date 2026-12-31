@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { GENRES, type GenreKey } from "./genres";
 import { DEVICES, type DeviceKey } from "./devices";
+import { parseAgeRange } from "./ages";
 
 export type Game = {
   slug: string;
@@ -15,7 +16,6 @@ export type Game = {
   difficulty: string;
   controls?: string[];
   images?: string[];
-  featured?: boolean;
 };
 
 const GAMES_DIR = path.join(process.cwd(), "content", "games");
@@ -44,6 +44,12 @@ export function validateGame(data: unknown, file: string): Game {
         `content/games/${file}: "${field}" は空でない文字列である必要があります`
       );
     }
+  }
+
+  if (parseAgeRange(record.ageRange as string) === null) {
+    throw new Error(
+      `content/games/${file}: "ageRange" は「5〜8歳」か「8歳〜」の形で書いてください`
+    );
   }
 
   const genre = record.genre;
@@ -111,13 +117,6 @@ export function validateGame(data: unknown, file: string): Game {
     }
   }
 
-  const featured = record.featured;
-  if (featured !== undefined && typeof featured !== "boolean") {
-    throw new Error(
-      `content/games/${file}: "featured" はboolean型である必要があります`
-    );
-  }
-
   return record as Game;
 }
 
@@ -143,10 +142,4 @@ export function getAllGames(): Game[] {
 
 export function getGame(slug: string): Game | undefined {
   return getAllGames().find((game) => game.slug === slug);
-}
-
-export function getFeaturedGames(limit = 3): Game[] {
-  const games = getAllGames();
-  const featured = games.filter((game) => game.featured);
-  return (featured.length > 0 ? featured : games).slice(0, limit);
 }

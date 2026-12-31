@@ -3,7 +3,7 @@
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { GenreFilter } from "./GenreFilter";
+import { GameFilter } from "./GameFilter";
 import type { Game } from "../lib/games";
 
 // next/link はクリック時に App Router のコンテキストを要求する。
@@ -32,14 +32,22 @@ function makeGame(overrides: Partial<Game>): Game {
 }
 
 const GAMES: Game[] = [
-  makeGame({ slug: "action-game", title: "アクションゲーム", genre: "action" }),
-  makeGame({ slug: "puzzle-game", title: "パズルゲーム", genre: "puzzle" }),
-  makeGame({ slug: "adventure-game", title: "アドベンチャーゲーム", genre: "adventure" }),
+  makeGame({ slug: "action-game", title: "アクションゲーム", genre: "action", ageRange: "5〜8歳" }),
+  makeGame({ slug: "puzzle-game", title: "パズルゲーム", genre: "puzzle", ageRange: "8歳〜" }),
+  makeGame({
+    slug: "adventure-game",
+    title: "アドベンチャーゲーム",
+    genre: "adventure",
+    ageRange: "2〜5歳",
+  }),
 ];
 
-describe("GenreFilter", () => {
+const pickAge = (value: string) =>
+  fireEvent.change(screen.getByLabelText("年齢"), { target: { value } });
+
+describe("GameFilter", () => {
   it("初期状態ではすべてのゲームが表示される", () => {
-    render(<GenreFilter games={GAMES} />);
+    render(<GameFilter games={GAMES} />);
 
     expect(screen.getByText("アクションゲーム")).not.toBeNull();
     expect(screen.getByText("パズルゲーム")).not.toBeNull();
@@ -47,7 +55,7 @@ describe("GenreFilter", () => {
   });
 
   it("実際にゲームが存在するジャンルのみタブとして表示される", () => {
-    render(<GenreFilter games={GAMES} />);
+    render(<GameFilter games={GAMES} />);
 
     expect(screen.getByRole("button", { name: "すべて" })).not.toBeNull();
     expect(screen.getByRole("button", { name: "アクション" })).not.toBeNull();
@@ -58,7 +66,7 @@ describe("GenreFilter", () => {
   });
 
   it("ジャンルタブを押すとそのジャンルのゲームだけ表示される", () => {
-    render(<GenreFilter games={GAMES} />);
+    render(<GameFilter games={GAMES} />);
 
     fireEvent.click(screen.getByRole("button", { name: "パズル" }));
 
@@ -68,7 +76,7 @@ describe("GenreFilter", () => {
   });
 
   it("「すべて」タブを押すと全件表示に戻る", () => {
-    render(<GenreFilter games={GAMES} />);
+    render(<GameFilter games={GAMES} />);
 
     fireEvent.click(screen.getByRole("button", { name: "パズル" }));
     fireEvent.click(screen.getByRole("button", { name: "すべて" }));
@@ -79,7 +87,7 @@ describe("GenreFilter", () => {
   });
 
   it("選択中のタブは aria-pressed が true になる", () => {
-    render(<GenreFilter games={GAMES} />);
+    render(<GameFilter games={GAMES} />);
 
     const allTab = screen.getByRole("button", { name: "すべて" });
     const puzzleTab = screen.getByRole("button", { name: "パズル" });
@@ -91,5 +99,47 @@ describe("GenreFilter", () => {
 
     expect(allTab.getAttribute("aria-pressed")).toBe("false");
     expect(puzzleTab.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("年齢を選ぶと、合うゲームだけと本数が出る", () => {
+    render(<GameFilter games={GAMES} />);
+    expect(screen.getByText("3本のゲーム")).not.toBeNull();
+
+    pickAge("8");
+
+    expect(screen.getByText("2本のゲーム")).not.toBeNull();
+    expect(screen.queryByText("アドベンチャーゲーム")).toBeNull();
+  });
+
+  it("年齢とジャンルの両方で絞る", () => {
+    render(<GameFilter games={GAMES} />);
+
+    pickAge("8");
+    fireEvent.click(screen.getByRole("button", { name: "パズル" }));
+
+    expect(screen.getByText("1本のゲーム")).not.toBeNull();
+    expect(screen.queryByText("アクションゲーム")).toBeNull();
+  });
+
+  it("その年齢に無いジャンルは押せない", () => {
+    render(<GameFilter games={GAMES} />);
+
+    pickAge("8");
+
+    expect(
+      screen.getByRole<HTMLButtonElement>("button", { name: "アドベンチャー" }).disabled
+    ).toBe(true);
+  });
+
+  it("選んだジャンルが無い年齢に変えると、すべてに戻る", () => {
+    render(<GameFilter games={GAMES} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "アドベンチャー" }));
+    pickAge("8");
+
+    expect(screen.getByRole("button", { name: "すべて" }).getAttribute("aria-pressed")).toBe(
+      "true"
+    );
+    expect(screen.getByText("2本のゲーム")).not.toBeNull();
   });
 });

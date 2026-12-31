@@ -10,6 +10,7 @@ describe("sitemap", () => {
       expect.arrayContaining([
         "https://ankardo.com/",
         "https://ankardo.com/games/",
+        "https://ankardo.com/toddlers/",
         "https://ankardo.com/about/",
       ]),
     );

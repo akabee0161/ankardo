@@ -89,7 +89,7 @@ not_found_handling = "404-page"
   "playUrl": "/play/<slug>/",
   "genre": "<GENRES(site/lib/genres.ts)のいずれかのキー。例: action>",
   "devices": ["<DEVICES(site/lib/devices.ts)のいずれかのキー。例: pc>"],
-  "ageRange": "<対象年齢。例: 5〜8歳>",
+  "ageRange": "<対象年齢。「5〜8歳」か「8歳〜」の形>",
   "players": "<プレイ人数。例: ひとり用>",
   "difficulty": "<難易度。例: やさしめ>"
 }
@@ -97,13 +97,14 @@ not_found_handling = "404-page"
 
 `devices` は必須で、`site/lib/devices.ts` の `DEVICES` に定義されたキー(`pc` / `mobile-landscape` / `mobile-portrait`)を1つ以上、重複なく指定する。PCとスマホの両方に対応するなら `["pc", "mobile-landscape"]` のように複数指定する。
 
-任意フィールドは次の3つ。
+`ageRange` は「5〜8歳」か「8歳〜」(上限なし)のどちらかの形で書く。一覧の年齢の絞り込みがこの文字列を読み取るので、ほかの形はビルドで落ちる(`site/lib/ages.ts`)。ゲームを足すと年齢ごとの本数が変わるので、`site/lib/ages.test.ts` の「カタログの年齢ごとの本数」の数も直す(直さないと `npm test` が失敗し、デプロイが止まる)。
+
+任意フィールドは次の2つ。
 
 | フィールド | 内容 |
 |---|---|
 | `controls` | 操作方法。空でない文字列の配列。詳細ページに「あそびかた」として箇条書きで表示される |
 | `images` | スクリーンショットのパスの配列(下記「スクリーンショットの規約」参照) |
-| `featured` | `true` にするとトップページのピックアップに表示される |
 
 既存の `site/content/games/sea-defence.json` も参考にできる。
 
@@ -114,6 +115,10 @@ not_found_handling = "404-page"
 ```
 
 ゲームを公開したら、`README.md` と `README.en.md` の両方のゲームの一覧に 1 行ずつ足す(知育ゲームは知育ゲームの表へ。題と対象年齢は `site/content/games/<slug>.json` に合わせる)。開発中のゲームは載せない。
+
+知育ゲーム(`genre` が `education`)は、`site/lib/toddler-sections.ts` のどれか 1 つの段に slug を足す(幼児向けページ `/toddlers/` に載せるため。足し忘れるか 2 つの段に入れると `site/lib/toddler-sections.test.ts` が失敗する)。
+
+トップページのカルーセルに載せるゲームと順番は、依頼者が選ぶ。頼まれたときだけ、`site/lib/top-games.ts` の並びと `site/lib/top-games.test.ts` の期待値を直し、`site/public/videos/` にプレイ動画と静止画を置く(動画の決まりは `docs/development.md` の「トップのプレイ動画」)。
 
 ### スクリーンショットの規約
 

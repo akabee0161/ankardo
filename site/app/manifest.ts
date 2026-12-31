@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Ankardo",
     short_name: "Ankardo",
-    description: "子供向けインディーゲームカタログ Ankardo",
+    description: "ブラウザですぐに遊べる子供向けの無料ゲームサイト",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
