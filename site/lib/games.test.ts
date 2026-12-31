@@ -38,6 +38,12 @@ describe("validateGame", () => {
     ).toThrow(/"description"/);
   });
 
+  it("ageRange が読み取れない形ならエラーになる", () => {
+    expect(() =>
+      validateGame({ ...VALID_GAME, ageRange: "全年齢" }, "sample.json")
+    ).toThrow(/"ageRange"/);
+  });
+
   it("genre が GENRES に無い値ならエラーになる", () => {
     expect(() =>
       validateGame({ ...VALID_GAME, genre: "cooking" }, "sample.json")

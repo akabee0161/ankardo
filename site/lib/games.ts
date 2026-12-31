@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { GENRES, type GenreKey } from "./genres";
 import { DEVICES, type DeviceKey } from "./devices";
+import { parseAgeRange } from "./ages";
 
 export type Game = {
   slug: string;
@@ -44,6 +45,12 @@ export function validateGame(data: unknown, file: string): Game {
         `content/games/${file}: "${field}" は空でない文字列である必要があります`
       );
     }
+  }
+
+  if (parseAgeRange(record.ageRange as string) === null) {
+    throw new Error(
+      `content/games/${file}: "ageRange" は「5〜8歳」か「8歳〜」の形で書いてください`
+    );
   }
 
   const genre = record.genre;

@@ -31,15 +31,15 @@ As a child, I received a great deal of love and many dreams from grown-ups throu
 
 | Game | Description | Ages | Repository |
 |---|---|---|---|
-| [なまえタッチ](https://ankardo.com/games/name-touch/) (Name Touch) | Touch a picture to hear its name | 2+ | [name-touch](https://github.com/akabee0161/name-touch) |
-| [どれかな？](https://ankardo.com/games/which-one-of-two/) (Which One?) | Pick the picture the voice asks for | 2+ | [which-one-of-two](https://github.com/akabee0161/which-one-of-two) |
-| [どれかな？（4つ）](https://ankardo.com/games/which-one-of-four/) (Which One? – 4 choices) | Pick the picture the voice asks for, from more choices | 3+ | [which-one-of-four](https://github.com/akabee0161/which-one-of-four) |
-| [なきごえあて](https://ankardo.com/games/animal-voice-quiz/) (Animal Sounds) | Listen to a sound and pick the animal that made it | 3+ | [animal-voice-quiz](https://github.com/akabee0161/animal-voice-quiz) |
-| [なかまさがし](https://ankardo.com/games/nakama-match/) (Find the Same Kind) | Pick the picture that belongs to the same group as the example | 3+ | [nakama-match](https://github.com/akabee0161/nakama-match) |
-| [もじとえ](https://ankardo.com/games/word-picture-match/) (Words and Pictures) | Match pictures with their names in hiragana | 4+ | [word-picture-match](https://github.com/akabee0161/word-picture-match) |
-| [いないいないばあ](https://ankardo.com/games/peekaboo/) (Peekaboo) | Touch a half-hidden picture and it pops out | 2+ | [peekaboo](https://github.com/akabee0161/peekaboo) |
-| [もじなぞり](https://ankardo.com/games/moji-trace/) (Letter Tracing) | Trace hiragana with a finger in the correct stroke order | 4+ | [moji-trace](https://github.com/akabee0161/moji-trace) |
-| [うごくおえかき・ぬりえ](https://ankardo.com/games/draw-and-move/) (Moving Drawings and Coloring) | Draw or color a picture and watch it come to life | 2+ | [draw-and-move](https://github.com/akabee0161/draw-and-move) |
+| [なまえタッチ](https://ankardo.com/games/name-touch/) (Name Touch) | Touch a picture to hear its name | 2–5 | [name-touch](https://github.com/akabee0161/name-touch) |
+| [どれかな？](https://ankardo.com/games/which-one-of-two/) (Which One?) | Pick the picture the voice asks for | 2–5 | [which-one-of-two](https://github.com/akabee0161/which-one-of-two) |
+| [どれかな？（4つ）](https://ankardo.com/games/which-one-of-four/) (Which One? – 4 choices) | Pick the picture the voice asks for, from more choices | 3–5 | [which-one-of-four](https://github.com/akabee0161/which-one-of-four) |
+| [なきごえあて](https://ankardo.com/games/animal-voice-quiz/) (Animal Sounds) | Listen to a sound and pick the animal that made it | 3–5 | [animal-voice-quiz](https://github.com/akabee0161/animal-voice-quiz) |
+| [なかまさがし](https://ankardo.com/games/nakama-match/) (Find the Same Kind) | Pick the picture that belongs to the same group as the example | 3–5 | [nakama-match](https://github.com/akabee0161/nakama-match) |
+| [もじとえ](https://ankardo.com/games/word-picture-match/) (Words and Pictures) | Match pictures with their names in hiragana | 4–5 | [word-picture-match](https://github.com/akabee0161/word-picture-match) |
+| [いないいないばあ](https://ankardo.com/games/peekaboo/) (Peekaboo) | Touch a half-hidden picture and it pops out | 2–5 | [peekaboo](https://github.com/akabee0161/peekaboo) |
+| [もじなぞり](https://ankardo.com/games/moji-trace/) (Letter Tracing) | Trace hiragana with a finger in the correct stroke order | 4–5 | [moji-trace](https://github.com/akabee0161/moji-trace) |
+| [うごくおえかき・ぬりえ](https://ankardo.com/games/draw-and-move/) (Moving Drawings and Coloring) | Draw or color a picture and watch it come to life | 2–5 | [draw-and-move](https://github.com/akabee0161/draw-and-move) |
 
 ## How it's built
 
