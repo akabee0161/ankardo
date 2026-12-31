@@ -170,6 +170,13 @@ describe("GameCarousel の再生", () => {
     expect(playing()).toEqual([]);
   });
 
+  it("中央のカードが 6 割見えていなければ、隣が見えていても再生しない", () => {
+    // 隣のカードは 9 割の大きさなので、縦に半端に送ると、隣だけが 6 割を超えることがある
+    renderCarousel();
+    notifyVisibility([0.59, 0.61, 0, 0]);
+    expect(playing()).toEqual([]);
+  });
+
   it("横に送ると次の動画に替わる", () => {
     renderCarousel();
     notifyVisibility([1, 1, 0, 0]);
@@ -384,6 +391,13 @@ describe("GameCarousel の送り方", () => {
     renderCarousel();
     drag(-200);
     expect(scrollTo).toHaveBeenLastCalledWith({ left: STEP, behavior: "smooth" });
+  });
+
+  it("ドラッグの送りが終わる前に右キーを押すと、行き先からもう 1 枚送る", () => {
+    renderCarousel();
+    drag(-120);
+    fireEvent.keyDown(carousel(), { key: "ArrowRight" });
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 2 * STEP, behavior: "smooth" });
   });
 
   it("止める click は 1 回だけ", () => {

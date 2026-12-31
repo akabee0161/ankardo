@@ -46,7 +46,7 @@ function stepOf(carousel: HTMLElement) {
 }
 
 /** 渡した要素のうち、中心が画面の中央に一番近いもの */
-function nearestToCenter(cards: HTMLElement[]): HTMLElement | undefined {
+function nearestToCenter(cards: HTMLAnchorElement[]): HTMLAnchorElement {
   const distance = (card: HTMLElement) => {
     const { left, width } = card.getBoundingClientRect();
     return Math.abs(left + width / 2 - window.innerWidth / 2);
@@ -74,6 +74,7 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
 
   function scrollToIndex(index: number) {
     const carousel = carouselRef.current;
+    targetRef.current = index;
     carousel.scrollTo({ left: index * stepOf(carousel), behavior: scrollBehavior() });
     settleSoon();
   }
@@ -88,10 +89,9 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
 
     // 中央の印と、再生するかどうかの判断は、すべてここで行う
     const update = () => {
-      setActive(cards.indexOf(nearestToCenter(cards) as HTMLAnchorElement));
-      const target = reducedMotion.matches
-        ? undefined
-        : nearestToCenter(cards.filter((card) => visible.has(card)));
+      const center = nearestToCenter(cards);
+      setActive(cards.indexOf(center));
+      const target = !reducedMotion.matches && visible.has(center) ? center : undefined;
       for (const card of cards) {
         const video = card.querySelector("video");
         if (card !== target) {
@@ -193,7 +193,6 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
     const carousel = carouselRef.current;
     const current = targetRef.current ?? Math.round(carousel.scrollLeft / stepOf(carousel));
     const target = clampIndex(current + direction);
-    targetRef.current = target;
     scrollToIndex(target);
     return target;
   }

@@ -118,7 +118,7 @@ not_found_handling = "404-page"
 
 知育ゲーム(`genre` が `education`)は、`site/lib/toddler-sections.ts` のどれか 1 つの段に slug を足す(幼児向けページ `/toddlers/` に載せるため。足し忘れるか 2 つの段に入れると `site/lib/toddler-sections.test.ts` が失敗する)。
 
-トップページのカルーセルに載せるゲームと順番は、依頼者が選ぶ。頼まれたときだけ、`site/lib/top-games.ts` の並びを直し、`site/public/videos/` にプレイ動画と静止画を置く(動画の決まりは `docs/development.md` の「トップのプレイ動画」)。
+トップページのカルーセルに載せるゲームと順番は、依頼者が選ぶ。頼まれたときだけ、`site/lib/top-games.ts` の並びと `site/lib/top-games.test.ts` の期待値を直し、`site/public/videos/` にプレイ動画と静止画を置く(動画の決まりは `docs/development.md` の「トップのプレイ動画」)。
 
 ### スクリーンショットの規約
 

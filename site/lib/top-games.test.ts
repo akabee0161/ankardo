@@ -20,7 +20,7 @@ describe("トップで流すゲーム", () => {
 
   it("カタログに無い slug があれば、slug の名前を含むエラーになる", () => {
     vi.spyOn(catalog, "getAllGames").mockReturnValue([]);
-    expect(() => getTopGames()).toThrow(/chibi-dragon/);
+    expect(() => getTopGames()).toThrow(TOP_GAME_SLUGS[0]);
   });
 
   it.each([...TOP_GAME_SLUGS])("%s の動画と静止画があり、動画は 600KB まで", (slug) => {

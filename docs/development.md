@@ -65,7 +65,7 @@ npm run build  # 静的書き出し (out/)
 
 #### トップのプレイ動画
 
-トップのカルーセル(`site/components/GameCarousel.tsx`)で流す。載せるゲームと順番は `site/lib/top-games.ts` に書く。選ぶのは依頼者。
+トップのカルーセル(`site/components/GameCarousel.tsx`)で流す。載せるゲームと順番は `site/lib/top-games.ts` に書く。選ぶのは依頼者。変えるときは、`site/lib/top-games.test.ts` の順番も直す(直さないと `npm test` が失敗し、デプロイが止まる)。
 
 | 項目 | 決まり |
 |---|---|
