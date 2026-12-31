@@ -97,7 +97,7 @@ not_found_handling = "404-page"
 
 `devices` は必須で、`site/lib/devices.ts` の `DEVICES` に定義されたキー(`pc` / `mobile-landscape` / `mobile-portrait`)を1つ以上、重複なく指定する。PCとスマホの両方に対応するなら `["pc", "mobile-landscape"]` のように複数指定する。
 
-`ageRange` は「5〜8歳」か「8歳〜」(上限なし)のどちらかの形で書く。一覧の年齢の絞り込みがこの文字列を読み取るので、ほかの形はビルドで落ちる(`site/lib/ages.ts`)。
+`ageRange` は「5〜8歳」か「8歳〜」(上限なし)のどちらかの形で書く。一覧の年齢の絞り込みがこの文字列を読み取るので、ほかの形はビルドで落ちる(`site/lib/ages.ts`)。ゲームを足すと年齢ごとの本数が変わるので、`site/lib/ages.test.ts` の「カタログの年齢ごとの本数」の数も直す(直さないと `npm test` が失敗し、デプロイが止まる)。
 
 任意フィールドは次の2つ。
 

@@ -3,6 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { GameCarousel } from "./GameCarousel";
 
 vi.mock("next/link", () => ({
@@ -20,7 +21,6 @@ const STEP = CARD + 14;
 
 const media = HTMLMediaElement.prototype;
 const scrollTo = vi.fn();
-const scrollBy = vi.fn();
 let play: ReturnType<typeof vi.fn>;
 let playingVideos: Set<HTMLMediaElement>;
 let reducedMotion: { matches: boolean; listeners: Set<() => void> };
@@ -50,12 +50,21 @@ function renderCarousel() {
   render(<GameCarousel games={GAMES} />);
 }
 
-/** 押す → 動かす → 離す → click までを送り、click が止められたかを返す */
-function drag(distance: number, pointerType: string): boolean {
-  const target = links()[0];
-  fireEvent.pointerDown(target, { pointerType, button: 0, buttons: 1, clientX: 200 });
-  fireEvent.pointerMove(window, { pointerType, buttons: 1, clientX: 200 + distance });
-  fireEvent.pointerUp(window, { pointerType, button: 0, clientX: 200 + distance });
+type MouseInit = { pointerType?: string; button?: number; buttons?: number; clientX?: number };
+const MOUSE: MouseInit = { pointerType: "mouse", button: 0, buttons: 1, clientX: 200 };
+
+function press(init: MouseInit = {}) {
+  fireEvent.pointerDown(links()[0], { ...MOUSE, ...init });
+}
+function move(distance: number, init: MouseInit = {}) {
+  fireEvent.pointerMove(window, { ...MOUSE, clientX: 200 + distance, ...init });
+}
+function release(distance: number, init: MouseInit = {}) {
+  fireEvent.pointerUp(window, { ...MOUSE, buttons: 0, clientX: 200 + distance, ...init });
+}
+
+/** 1 枚目を click し、止められたかを返す */
+function clickIsStopped(): boolean {
   // jsdom が画面の移動を試みないよう、止められていなければ、見届けてから止める
   let reached = false;
   const observe = (event: Event) => {
@@ -63,9 +72,17 @@ function drag(distance: number, pointerType: string): boolean {
     event.preventDefault();
   };
   window.addEventListener("click", observe);
-  fireEvent.click(target);
+  fireEvent.click(links()[0]);
   window.removeEventListener("click", observe);
   return !reached;
+}
+
+/** 押す → 動かす → 離す → click までを送り、click が止められたかを返す */
+function drag(distance: number, init: MouseInit = {}): boolean {
+  press(init);
+  move(distance, init);
+  release(distance, init);
+  return clickIsStopped();
 }
 
 beforeEach(() => {
@@ -130,7 +147,6 @@ beforeEach(() => {
     return { left, width: CARD, right: left + CARD } as DOMRect;
   });
   Element.prototype.scrollTo = scrollTo;
-  Element.prototype.scrollBy = scrollBy;
 });
 
 afterEach(() => {
@@ -139,7 +155,6 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   scrollTo.mockReset();
-  scrollBy.mockReset();
 });
 
 describe("GameCarousel の再生", () => {
@@ -230,6 +245,37 @@ describe("GameCarousel の表示", () => {
     expect(activeTitles()).toEqual(["シーディフェンス"]);
   });
 
+  it.each([
+    [1280, STEP],
+    [390, 0],
+  ])("幅 %i では、書き出した HTML の時点で最初の位置が決まる", (width, left) => {
+    setWidth(width);
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(<GameCarousel games={GAMES} />);
+    const script = container.querySelector("script");
+    vi.spyOn(document, "currentScript", "get").mockReturnValue(script);
+    new Function(script.textContent)();
+    expect(container.querySelector("[aria-label=おすすめのゲーム]").scrollLeft).toBe(left);
+  });
+
+  it("JS が動く前に横へ送っていたら、その位置のままにする", () => {
+    setWidth(1280);
+    const container = document.createElement("div");
+    document.body.append(container);
+    container.innerHTML = renderToString(<GameCarousel games={GAMES} />);
+    carousel().scrollLeft = 2 * STEP;
+    render(<GameCarousel games={GAMES} />, { container, hydrate: true });
+    expect(carousel().scrollLeft).toBe(2 * STEP);
+    expect(activeTitles()).toEqual(["オオモノ釣り"]);
+  });
+
+  it("画面の幅が変わったら、中央の印を付け直す", () => {
+    renderCarousel();
+    carousel().scrollLeft = STEP;
+    fireEvent(window, new Event("resize"));
+    expect(activeTitles()).toEqual(["シーディフェンス"]);
+  });
+
   it("700px 未満では 1 本目から始まる", () => {
     setWidth(390);
     renderCarousel();
@@ -255,20 +301,47 @@ describe("GameCarousel の表示", () => {
 });
 
 describe("GameCarousel の送り方", () => {
+  const next = () => fireEvent.click(screen.getByRole("button", { name: "次へ" }));
+  const previous = () => fireEvent.click(screen.getByRole("button", { name: "前へ" }));
+
   it("ボタンで 1 枚ずつ送る", () => {
     renderCarousel();
     moveTo(1);
-    fireEvent.click(screen.getByRole("button", { name: "次へ" }));
-    expect(scrollBy).toHaveBeenLastCalledWith({ left: STEP, behavior: "smooth" });
-    fireEvent.click(screen.getByRole("button", { name: "前へ" }));
-    expect(scrollBy).toHaveBeenLastCalledWith({ left: -STEP, behavior: "smooth" });
+    next();
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 2 * STEP, behavior: "smooth" });
+    moveTo(2);
+    vi.useFakeTimers();
+    moveTo(2);
+    vi.advanceTimersByTime(1000);
+    previous();
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: STEP, behavior: "smooth" });
+  });
+
+  it("送っている途中で続けて押すと、行き先からもう 1 枚送る", () => {
+    renderCarousel();
+    next();
+    carousel().scrollLeft = 0.3 * STEP;
+    fireEvent.scroll(carousel());
+    next();
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 2 * STEP, behavior: "smooth" });
+  });
+
+  it("送り終わってから手で動かすと、今の位置から数え直す", () => {
+    vi.useFakeTimers();
+    renderCarousel();
+    next();
+    moveTo(1);
+    vi.advanceTimersByTime(1000);
+    moveTo(0);
+    next();
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: STEP, behavior: "smooth" });
   });
 
   it("ボタンで端まで送ると、消えるボタンの代わりにカルーセルへフォーカスを移す", () => {
     renderCarousel();
     moveTo(1);
     screen.getByRole("button", { name: "前へ" }).focus();
-    fireEvent.click(screen.getByRole("button", { name: "前へ" }));
+    previous();
     moveTo(0);
     expect(document.activeElement).toBe(carousel());
   });
@@ -276,59 +349,88 @@ describe("GameCarousel の送り方", () => {
   it("左右キーで 1 枚ずつ送り、修飾キーとの組み合わせはブラウザに任せる", () => {
     renderCarousel();
     expect(fireEvent.keyDown(carousel(), { key: "ArrowRight" })).toBe(false);
-    expect(scrollBy).toHaveBeenLastCalledWith({ left: STEP, behavior: "smooth" });
-    scrollBy.mockClear();
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: STEP, behavior: "smooth" });
+    scrollTo.mockClear();
     expect(fireEvent.keyDown(carousel(), { key: "ArrowLeft", altKey: true })).toBe(true);
-    expect(scrollBy).not.toHaveBeenCalled();
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 
-  it("動きを減らす設定では、滑らかに送らない", () => {
+  it("動きを減らす設定では、ボタンでもドラッグでも滑らかに送らない", () => {
     reducedMotion.matches = true;
     renderCarousel();
-    fireEvent.click(screen.getByRole("button", { name: "次へ" }));
-    expect(scrollBy).toHaveBeenLastCalledWith({ left: STEP, behavior: "auto" });
+    next();
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: STEP, behavior: "auto" });
+    drag(-120);
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: STEP, behavior: "auto" });
+  });
+
+  it("ドラッグの間、カードがマウスに付いて動く", () => {
+    renderCarousel();
+    press();
+    move(-120);
+    expect(carousel().scrollLeft).toBe(120);
+    expect(carousel().dataset.dragging).toBe("true");
+    release(-120);
+    expect(carousel().dataset.dragging).toBeUndefined();
   });
 
   it("マウスで左へ 120px ドラッグすると次へ送り、続く click を止める", () => {
     renderCarousel();
-    expect(drag(-120, "mouse")).toBe(true);
-    expect(scrollTo).toHaveBeenCalledWith({ left: STEP, behavior: "smooth" });
+    expect(drag(-120)).toBe(true);
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: STEP, behavior: "smooth" });
+  });
+
+  it("半分より先までドラッグしても、近いカードに止まり、余分に進まない", () => {
+    renderCarousel();
+    drag(-200);
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: STEP, behavior: "smooth" });
   });
 
   it("止める click は 1 回だけ", () => {
     renderCarousel();
-    drag(-120, "mouse");
-    expect(drag(0, "mouse")).toBe(false);
+    expect(drag(-120)).toBe(true);
+    expect(clickIsStopped()).toBe(false);
+  });
+
+  it("カルーセルの外で離して click が来なかったら、あとの click は止めない", () => {
+    vi.useFakeTimers();
+    renderCarousel();
+    press();
+    move(-120);
+    release(-120);
+    vi.advanceTimersByTime(10);
+    expect(clickIsStopped()).toBe(false);
   });
 
   it("6px 未満の動きはクリックとして扱う", () => {
     renderCarousel();
-    expect(drag(3, "mouse")).toBe(false);
+    expect(drag(3)).toBe(false);
     expect(scrollTo).not.toHaveBeenCalled();
   });
 
   it("50px までのドラッグは、元のカードに戻す", () => {
     renderCarousel();
-    drag(-50, "mouse");
+    drag(-50);
     expect(scrollTo).toHaveBeenCalledWith({ left: 0, behavior: "smooth" });
   });
 
   it("端より先へは送らない", () => {
     renderCarousel();
-    drag(120, "mouse");
+    drag(120);
     expect(scrollTo).toHaveBeenCalledWith({ left: 0, behavior: "smooth" });
   });
 
-  it("指の操作には手を出さない", () => {
+  it("指の操作と、左以外のボタンには手を出さない", () => {
     renderCarousel();
-    expect(drag(-120, "touch")).toBe(false);
+    expect(drag(-120, { pointerType: "touch" })).toBe(false);
+    expect(drag(-120, { button: 2, buttons: 2 })).toBe(false);
     expect(scrollTo).not.toHaveBeenCalled();
   });
 
   it("ドラッグの間は snap を外し、送り終わって止まってから戻す", () => {
     vi.useFakeTimers();
     renderCarousel();
-    drag(-120, "mouse");
+    drag(-120);
     expect(carousel().style.scrollSnapType).toBe("none");
     vi.advanceTimersByTime(100);
     fireEvent.scroll(carousel());
@@ -338,17 +440,44 @@ describe("GameCarousel の送り方", () => {
     expect(carousel().style.scrollSnapType).toBe("");
   });
 
+  it("送っている途中で押して、動かさずに離しても、snap を戻す", () => {
+    vi.useFakeTimers();
+    renderCarousel();
+    drag(-120);
+    press();
+    fireEvent.scroll(carousel());
+    vi.advanceTimersByTime(1000);
+    expect(carousel().style.scrollSnapType).toBe("none");
+    release(0);
+    vi.advanceTimersByTime(1000);
+    expect(carousel().style.scrollSnapType).toBe("");
+  });
+
   it("離したことが届かなくても、ボタンが離れていればドラッグを終える", () => {
     renderCarousel();
-    const mouse = { pointerType: "mouse", button: 0 };
-    fireEvent.pointerDown(links()[0], { ...mouse, buttons: 1, clientX: 200 });
-    fireEvent.pointerMove(window, { ...mouse, buttons: 1, clientX: 80 });
-    fireEvent.pointerMove(window, { ...mouse, buttons: 0, clientX: 80 });
+    press();
+    move(-120);
+    move(-120, { buttons: 0 });
     expect(scrollTo).toHaveBeenCalledWith({ left: STEP, behavior: "smooth" });
   });
 
   it("リンクと画像の標準のドラッグを止める", () => {
     renderCarousel();
     expect(fireEvent.dragStart(links()[0])).toBe(false);
+  });
+
+  it("画面を離れたら、見張りをすべて外す", () => {
+    renderCarousel();
+    notifyVisibility([1, 0, 0, 0]);
+    press();
+    cleanup();
+    play.mockClear();
+    playingVideos.clear();
+    fireEvent(window, new Event("pageshow"));
+    move(-120);
+    release(-120);
+    expect(play).not.toHaveBeenCalled();
+    expect(scrollTo).not.toHaveBeenCalled();
+    expect(reducedMotion.listeners.size).toBe(0);
   });
 });

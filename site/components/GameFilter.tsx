@@ -49,6 +49,8 @@ export function GameFilter({ games }: { games: Game[] }) {
         <select
           id={ageId}
           value={age ?? ""}
+          // 再読み込みや「戻る」でブラウザが前の年齢を戻し、一覧と食い違うのを防ぐ
+          autoComplete="off"
           onChange={(event) => changeAge(event.target.value)}
           className="min-h-12 rounded-[10px] border-2 border-brand bg-white px-3.5 text-[17px] font-bold"
         >
@@ -60,7 +62,7 @@ export function GameFilter({ games }: { games: Game[] }) {
           ))}
         </select>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div role="group" aria-label="ジャンル" className="flex flex-wrap gap-2">
         {choices.map(({ key, label }) => (
           <button
             key={key}

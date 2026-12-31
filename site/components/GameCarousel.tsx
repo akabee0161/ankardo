@@ -18,8 +18,17 @@ const SETTLE_MS = 150;
 
 const ACTIVE_CLASS = "shadow-[0_0_0_5px_#ff7a45,0_4px_14px_#0004]";
 const INACTIVE_CLASS = "shadow-[0_2px_8px_#0002] brightness-[.55] [transform:scale(.9)]";
+// JS が動くまでは中央のカードが分からないので、始まりの位置に合わせて幅で出し分ける
+const INITIAL_CLASSES = [
+  `${ACTIVE_CLASS} min-[700px]:shadow-[0_2px_8px_#0002] min-[700px]:brightness-[.55] min-[700px]:[transform:scale(.9)]`,
+  `${INACTIVE_CLASS} min-[700px]:shadow-[0_0_0_5px_#ff7a45,0_4px_14px_#0004] min-[700px]:brightness-100 min-[700px]:[transform:none]`,
+];
 const ARROW_CLASS =
   "absolute top-1/2 hidden size-13 cursor-pointer rounded-full bg-brand text-2xl leading-none text-white min-[700px]:block";
+
+// 書き出した HTML は、JS が動く前に表示される。1 本目が見えてから 2 本目へ飛ばないよう、
+// カルーセルの直後で実行して、最初の位置を先に決める(サイト内の移動では useLayoutEffect が決める)
+const INITIAL_SCROLL_SCRIPT = `if(matchMedia("(min-width: 700px)").matches){const c=document.currentScript.previousElementSibling;c.scrollLeft=c.querySelector("a").offsetWidth+${CARD_GAP}}`;
 
 type Drag = { startX: number; startLeft: number; startIndex: number; moved: boolean };
 
@@ -49,14 +58,33 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
   const carouselRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<Drag | null>(null);
   const draggedRef = useRef(false);
-  const [active, setActive] = useState(0);
+  const targetRef = useRef<number | null>(null);
+  const settleTimerRef = useRef<number | undefined>(undefined);
+  const [active, setActive] = useState<number | null>(null);
+
+  // 送りが止まったら、行き先を忘れ、ドラッグの間に外した snap を戻す
+  function settleSoon() {
+    window.clearTimeout(settleTimerRef.current);
+    if (dragRef.current) return;
+    settleTimerRef.current = window.setTimeout(() => {
+      targetRef.current = null;
+      carouselRef.current.style.scrollSnapType = "";
+    }, SETTLE_MS);
+  }
+
+  function scrollToIndex(index: number) {
+    const carousel = carouselRef.current;
+    carousel.scrollTo({ left: index * stepOf(carousel), behavior: scrollBehavior() });
+    settleSoon();
+  }
+
+  const clampIndex = (index: number) => Math.max(0, Math.min(games.length - 1, index));
 
   useLayoutEffect(() => {
     const carousel = carouselRef.current;
     const cards = Array.from(carousel.querySelectorAll("a"));
     const visible = new Set<Element>();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let settleTimer: number | undefined;
 
     // 中央の印と、再生するかどうかの判断は、すべてここで行う
     const update = () => {
@@ -75,18 +103,9 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
       }
     };
 
-    // ドラッグのあとの送りが止まってから、外しておいた snap を戻す
-    const restoreSnapWhenSettled = () => {
-      window.clearTimeout(settleTimer);
-      if (dragRef.current) return;
-      settleTimer = window.setTimeout(() => {
-        carousel.style.scrollSnapType = "";
-      }, SETTLE_MS);
-    };
-
     const handleScroll = () => {
       update();
-      if (carousel.style.scrollSnapType) restoreSnapWhenSettled();
+      settleSoon();
     };
 
     const handleMove = (event: PointerEvent) => {
@@ -110,8 +129,15 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
       const drag = dragRef.current;
       if (!drag) return;
       dragRef.current = null;
-      if (!drag.moved) return;
+      if (!drag.moved) {
+        settleSoon();
+        return;
+      }
       delete carousel.dataset.dragging;
+      // 止めるのは、離した直後の click だけ
+      window.setTimeout(() => {
+        draggedRef.current = false;
+      });
 
       const step = stepOf(carousel);
       const distance = event.clientX - drag.startX;
@@ -119,9 +145,7 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
       if (index === drag.startIndex && Math.abs(distance) > FLICK_PX) {
         index -= Math.sign(distance);
       }
-      index = Math.max(0, Math.min(cards.length - 1, index));
-      carousel.scrollTo({ left: index * step, behavior: scrollBehavior() });
-      restoreSnapWhenSettled();
+      scrollToIndex(clampIndex(index));
     };
 
     const observer = new IntersectionObserver(
@@ -136,11 +160,11 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
     );
 
     // 幅の広い画面で 1 本目から始めると左側が空くので、2 本目を中央にする
-    if (window.matchMedia("(min-width: 700px)").matches) {
+    if (carousel.scrollLeft === 0 && window.matchMedia("(min-width: 700px)").matches) {
       carousel.scrollLeft = stepOf(carousel);
     }
     for (const card of cards) {
-      // React は muted を HTML に書き出さないので、ここで入れる。無いと自動再生が拒否される
+      // 音があると自動再生が拒否されるので、属性だけに頼らず、念のためここでも消す
       card.querySelector("video").muted = true;
       observer.observe(card);
     }
@@ -157,29 +181,32 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
     reducedMotion.addEventListener("change", update);
 
     return () => {
-      window.clearTimeout(settleTimer);
+      window.clearTimeout(settleTimerRef.current);
       observer.disconnect();
       listeners.abort();
       reducedMotion.removeEventListener("change", update);
     };
   }, []);
 
+  /** 1 枚送り、送り先の番号を返す。滑らかに送っている途中なら、その行き先から数える */
   function send(direction: 1 | -1) {
     const carousel = carouselRef.current;
-    carousel.scrollBy({ left: direction * stepOf(carousel), behavior: scrollBehavior() });
+    const current = targetRef.current ?? Math.round(carousel.scrollLeft / stepOf(carousel));
+    const target = clampIndex(current + direction);
+    targetRef.current = target;
+    scrollToIndex(target);
+    return target;
   }
 
   function handleArrowClick(direction: 1 | -1) {
-    const next = active + direction;
-    if (next === 0 || next === games.length - 1) {
+    const target = send(direction);
+    if (target === 0 || target === games.length - 1) {
       // 端に着くと押したボタンが消えるので、キーボードの続きの操作をカルーセルで受ける
       carouselRef.current.focus({ preventScroll: true });
     }
-    send(direction);
   }
 
   function handleKeyDown(event: KeyboardEvent) {
-    draggedRef.current = false;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
@@ -187,7 +214,7 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
   }
 
   function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
-    draggedRef.current = false;
+    targetRef.current = null;
     if (event.pointerType !== "mouse" || event.button !== 0) return;
     const { scrollLeft } = event.currentTarget;
     dragRef.current = {
@@ -225,7 +252,11 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
             href={`/games/${game.slug}/`}
             data-active={index === active ? "true" : undefined}
             className={`w-[min(76vw,320px)] flex-none snap-center overflow-hidden rounded-[18px] bg-white transition-[transform,filter,box-shadow] duration-250 focus-visible:outline-3 focus-visible:outline-offset-5 focus-visible:outline-brand motion-reduce:transition-none ${
-              index === active ? ACTIVE_CLASS : INACTIVE_CLASS
+              active === null
+                ? (INITIAL_CLASSES[index] ?? INACTIVE_CLASS)
+                : index === active
+                  ? ACTIVE_CLASS
+                  : INACTIVE_CLASS
             }`}
           >
             <video
@@ -245,7 +276,8 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
           </Link>
         ))}
       </div>
-      {active > 0 && (
+      <script dangerouslySetInnerHTML={{ __html: INITIAL_SCROLL_SCRIPT }} />
+      {active !== 0 && (
         <button
           type="button"
           aria-label="前へ"
@@ -255,7 +287,7 @@ export function GameCarousel({ games }: { games: { slug: string; title: string }
           ‹
         </button>
       )}
-      {active < games.length - 1 && (
+      {active !== games.length - 1 && (
         <button
           type="button"
           aria-label="次へ"
