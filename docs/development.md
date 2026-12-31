@@ -11,7 +11,7 @@ ankardo/
 ├── README.en.md  # 英語版の README
 ├── docs/      # 開発の文書(development.md・shared-assets.md)と、設計書・計画(superpowers/)
 ├── infra/     # Terraform (Cloudflareゾーン・DNS・SSL設定)
-├── site/      # Next.js カタログサイト(静的書き出し、トップ・一覧・個別詳細・このサイトについて)
+├── site/      # Next.js カタログサイト(静的書き出し、トップ・一覧・幼児向け・個別詳細・このサイトについて)
 ├── illust-asset-forge/  # forge(イラスト生成)のコピー。知育ゲームの共通の絵をここで作る
 ├── shared-assets/       # 書き出した共通素材(chiiku/: 絵・名前の声・鳴き声・クレジット)と、その道具(tools/)
 ├── templates/
@@ -39,6 +39,7 @@ ankardo/
 |---|---|---|
 | `ankardo.com/` | カタログ(`site/`) | トップページ |
 | `ankardo.com/games` | カタログ(`site/`) | ゲーム一覧ページ |
+| `ankardo.com/toddlers` | カタログ(`site/`) | 幼児向けゲーム(知育ゲームを、することで分けて並べる。親が見るページ) |
 | `ankardo.com/about` | カタログ(`site/`) | このサイトについて(目的・安全性の方針・運営者と連絡先) |
 | `ankardo.com/games/<slug>` | カタログ(`site/`) | 個別ゲームのランディング/詳細ページ |
 | `ankardo.com/sitemap.xml` / `ankardo.com/robots.txt` | カタログ(`site/`) | 検索エンジン向け(`site/app/sitemap.ts` / `site/app/robots.ts`) |
@@ -52,13 +53,27 @@ ankardo/
 cd site
 npm install
 npm run dev    # 開発サーバ
-npm test       # Vitest でバリデーション・MobileNav・sitemap/robots のテストを実行
+npm test       # Vitest のテストを実行
 npm run build  # 静的書き出し (out/)
 ```
 
-`MobileNav` のテストだけはファイル冒頭の docblock で `jsdom` 環境を指定している。他のテストは `node` 環境で動く。
+画面の部品とページのテスト(`*.test.tsx`)は、ファイル冒頭の docblock で `jsdom` 環境を指定している。他のテストは `node` 環境で動く。
 
 ゲームを追加する場合は `site/content/games/<slug>.json` を追加すると一覧・詳細ページに反映される。`slug`/`title`/`description`/`playUrl`/`genre`/`devices`/`ageRange`/`players`/`difficulty` が必須。`genre` は `site/lib/genres.ts` の `GENRES` に、`devices` は `site/lib/devices.ts` の `DEVICES` に定義されたキーである必要がある(`site/lib/games.ts` の `getAllGames()` がビルド時に検証し、不正な場合はエラーになる)。ゲームを追加すると `sitemap.xml` にも自動で載る(カタログ内のページのみ。`/play/<slug>/*` は含めない)。絶対URLの基準は `site/lib/site.ts` の `SITE_URL`。スクリーンショットは `site/public/screenshots/<slug>/` に、横向きのゲームは16:9、縦向きのゲームは9:16で置く。あわせて `site/public/_redirects` に `/games/<slug> /games/<slug>/ 301` を1行足す(末尾スラッシュなしの URL を正規の URL へ恒久転送するため。足し忘れると `site/lib/redirects.test.ts` が失敗し、デプロイが止まる)。`/games/:slug` のようなプレースホルダは `/games/` 配下の `.txt` まで転送してしまうので使わない。フィールドとアセットの詳細は `.claude/skills/new-game/SKILL.md` 参照。ゲームリポジトリ側の初期設定も同ファイル参照。
+
+知育ゲーム(`education`)は `site/lib/toddler-sections.ts` にも足す。
+
+#### トップのプレイ動画
+
+トップのカルーセル(`site/components/GameCarousel.tsx`)で流す。載せるゲームと順番は `site/lib/top-games.ts` に書く。選ぶのは依頼者。
+
+| 項目 | 決まり |
+|---|---|
+| 置き場所 | `site/public/videos/<slug>.mp4` と、静止画(動画の 1 コマ)の `<slug>.jpg` |
+| 形式 | H.264 の mp4、音なし |
+| 大きさ | 幅 480px(縦長 9:16)、10 秒まで、1 本 600KB まで(超えると `site/lib/top-games.test.ts` が失敗する) |
+
+静止画は、読み込むまでの間と、動きを減らす設定・自動再生できない端末で出る。
 
 #### ブランドアセット
 
